@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>新加坡行程地圖</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f2f5fc; --surface:#fff; --line:#d5dcef; --fg:#162044; --muted:#586287;
+  --d1:#2f6fd6; --d2:#e07b00; --d3:#1f9a6b; --d4:#8b55d9; --home:#162044; --off:#8b93ad;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+
+header{flex:none;background:var(--surface);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{font-size:16px;margin:0;font-weight:700}
+.top a{font-size:13px;color:var(--d1);text-decoration:none;white-space:nowrap}
+.tabs{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:500;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px}
+.tabs button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.tabs button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.tabs button[aria-pressed="true"] i{background:#fff}
+
+#map{flex:1;min-height:0;background:#e8edf5;z-index:0}
+.leaflet-container{font-family:var(--body)}
+.leaflet-div-icon{background:none;border:0}
+.leaflet-tile-pane{filter:saturate(.55) brightness(1.04)}
+
+/* day pins */
+.pin{position:absolute;left:0;top:0;transform:translate(-13px,-13px);display:flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer;transition:opacity .15s,filter .15s}
+.pin .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:500 12px/26px var(--mono);text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(22,32,68,.35)}
+.pin .lbl{background:#fff;border:1.5px solid var(--c);color:var(--fg);font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;box-shadow:0 1px 3px rgba(22,32,68,.2)}
+.pin.d1{--c:var(--d1)} .pin.d2{--c:var(--d2)} .pin.d3{--c:var(--d3)} .pin.d4{--c:var(--d4)} .pin.home{--c:var(--home)}
+.pin.home .dot{border-radius:8px;font-size:14px}
+.pin.L{flex-direction:row-reverse;transform:translate(calc(-100% + 13px),-13px)}
+.pin.dim{filter:grayscale(1);opacity:.42}
+.pin.dim .lbl{display:none}
+.pin.sel .dot{transform:scale(1.25);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 30%,transparent),0 1px 4px rgba(22,32,68,.35)}
+.z-lo .pin:not(.lit):not(.home) .lbl{display:none}
+
+/* context: places not on the plan, MRT, districts */
+.poi{position:absolute;left:0;top:0;transform:translate(-6px,-50%);display:flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer;color:var(--off);font-size:11px;font-weight:500}
+.poi::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--off);background:#fff;flex:none}
+.poi span{background:rgba(255,255,255,.85);padding:0 4px;border-radius:4px}
+.z-lo .poi span{display:none}
+.mrt{position:absolute;left:0;top:0;transform:translate(-8px,-8px);display:flex;align-items:center;gap:3px;white-space:nowrap;cursor:pointer;font-size:10.5px;color:#5b2330;font-weight:500}
+.mrt b{flex:none;width:16px;height:16px;border-radius:4px;background:#c8324b;color:#fff;font:700 10px/16px var(--body);text-align:center;border:1px solid #fff}
+.mrt span{background:rgba(255,255,255,.85);padding:0 3px;border-radius:3px}
+.z-lo .mrt span{display:none}
+.z-far .mrt{display:none}
+.area{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font-size:14px;font-weight:700;letter-spacing:.2em;color:rgba(22,32,68,.8);text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 8px #fff;pointer-events:none}
+.z-near .area{display:none}
+
+/* bottom panel */
+#panel{position:absolute;left:0;right:0;bottom:0;z-index:500;padding:0 max(10px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(10px,env(safe-area-inset-left,0px));pointer-events:none;display:flex;flex-direction:column;gap:8px}
+#panel>*{pointer-events:auto}
+.wrapmap{position:relative;flex:1;min-height:0;display:flex}
+#list{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+#list::-webkit-scrollbar{display:none}
+#list button{flex:none;background:#fff;border:1.5px solid var(--c);border-radius:10px;padding:5px 10px;font-size:12px;text-align:left;box-shadow:0 1px 4px rgba(22,32,68,.18);display:flex;gap:6px;align-items:baseline}
+#list button em{font:500 11px var(--mono);color:var(--c);font-style:normal}
+#list button.on{background:var(--c);color:#fff} #list button.on em{color:#fff}
+#card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 4px 18px rgba(22,32,68,.22);max-width:520px;width:100%;margin:0 auto}
+#card .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+#card .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:1px 8px}
+#card h2{font-size:17px;margin:4px 0 2px;line-height:1.35}
+#card p{margin:0;color:var(--muted);font-size:13px}
+#card .x{background:none;border:0;font-size:20px;line-height:1;color:var(--muted);padding:2px 4px}
+#card a{display:block;margin-top:10px;background:var(--fg);color:#fff;text-align:center;text-decoration:none;font-weight:700;font-size:14px;padding:9px;border-radius:10px}
+#hint{align-self:center;margin-bottom:14px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted);padding:4px 12px}
+.key{position:absolute;right:10px;top:10px;z-index:500;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.key div{display:flex;align-items:center;gap:6px}
+.key .k1{width:12px;height:12px;border-radius:50%;background:var(--d1);border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.key .k2{width:10px;height:10px;border-radius:50%;border:2px solid var(--off);background:#fff;margin:0 1px}
+.key .k3{width:12px;height:12px;border-radius:3px;background:#c8324b}
+.key .k4{width:12px;height:12px;border-radius:3px;background:var(--home)}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>新加坡行程地圖</h1><a href="./">← 回行程表</a></div>
+  <div class="tabs" role="group" aria-label="選擇日期">
+    <button type="button" data-day="0" aria-pressed="true" style="--c:var(--home)">全部</button>
+    <button type="button" data-day="1" aria-pressed="false" style="--c:var(--d1)"><i></i>Day 1 · 1/8</button>
+    <button type="button" data-day="2" aria-pressed="false" style="--c:var(--d2)"><i></i>Day 2 · 演唱會</button>
+    <button type="button" data-day="3" aria-pressed="false" style="--c:var(--d3)"><i></i>Day 3 · 1/10</button>
+    <button type="button" data-day="4" aria-pressed="false" style="--c:var(--d4)"><i></i>Day 4 · 1/11</button>
+  </div>
+</header>
+<div class="wrapmap">
+  <div id="map"></div>
+  <div class="key" aria-hidden="true">
+    <div><span class="k1"></span>這次會去</div>
+    <div><span class="k4"></span>旅館</div>
+    <div><span class="k2"></span>沒排到的景點</div>
+    <div><span class="k3"></span>地鐵站</div>
+  </div>
+  <div id="panel">
+    <div id="hint">點上面的日期，只亮當天的點</div>
+    <div id="list" hidden></div>
+    <div id="card" hidden></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+var DAYS={1:'Day 1 · 1/8（五）',2:'Day 2 · 1/9（六）',3:'Day 3 · 1/10（日）',4:'Day 4 · 1/11（一）'};
+var HOME={n:'旅館 Cube Boat Quay',d:'立方精品膠囊旅館＠駁船碼頭，70–72 Boat Quay。三晚都住這裡。',p:[1.28795,103.8493],q:'Cube Social Boutique Capsule Hotel Boat Quay'};
+// day, time, name, description, [lat,lng], Google Maps query
+var STOPS=[
+[1,'13:05','樟宜機場','抵達，搭 Grab 到旅館約 25 分鐘。',[1.36271,103.98953],'Changi Airport Terminal 1'],
+[1,'15:30','松發肉骨茶','胡椒湯頭的新加坡式肉骨茶。旅館走路約 5 分鐘。',[1.28902,103.84771],'Song Fa Bak Kut Teh 11 New Bridge Road'],
+[1,'17:00','魚尾獅公園','傍晚最好拍，對面就是金沙酒店。',[1.28569,103.85416],'Merlion Park Singapore'],
+[1,'18:30','濱海灣花園・超級樹','19:45 燈光秀，免費，躺在樹下看。',[1.282,103.86394],'Supertree Grove Gardens by the Bay'],
+[1,'21:00','老巴剎沙嗲街','封街擺桌的沙嗲攤，配啤酒。',[1.28062,103.85048],'Lau Pa Sat Satay Street'],
+[2,'09:30','亞坤咖椰吐司','遠東廣場創始店。吐司、半熟蛋、Kopi。',[1.28372,103.8479],'Ya Kun Kaya Toast Far East Square 18 China Street'],
+[2,'10:30','佛牙寺・牛車水','佛牙寺、寶塔街、彩色店屋。',[1.28151,103.84419],'Buddha Tooth Relic Temple Singapore'],
+[2,'12:00','麥士威熟食中心','小販中心各自挑，天天海南雞飯在這裡。',[1.28035,103.84474],'Maxwell Food Centre'],
+[2,'13:30','味香園甜品','老字號糖水店，吹冷氣休息。',[1.28329,103.8433],'Mei Heong Yuen Dessert Temple Street'],
+[2,'19:30','國家體育場','周杰倫演唱會。17:00 出發，先在旁邊的 Kallang Wave Mall 吃東西。',[1.30449,103.87434],'Singapore National Stadium'],
+[2,'22:30','芽籠九巷宵夜','田雞粥、牛肉河粉。從體育場走路約 20 分鐘。',[1.31218,103.87655],'Geylang Lor 9 Fresh Frog Porridge 235 Geylang Road'],
+[2,'00:00','克拉碼頭','自由活動：酒吧、夜店，想跟的一起來。',[1.28864,103.84657],'Clarke Quay Singapore'],
+[3,'12:00','瓊榮記海鮮 KEK','在地煮炒店：螃蟹、月光河粉、咖啡排骨。',[1.28607,103.80342],'Keng Eng Kee Seafood 124 Bukit Merah Lane 1'],
+[3,'14:30','哈芝巷','塗鴉牆、小店、咖啡店和甜點。',[1.30123,103.85873],'Haji Lane Singapore'],
+[3,'15:00','蘇丹回教堂','金色圓頂，甘榜格南的地標。',[1.30198,103.85929],'Sultan Mosque Singapore'],
+[3,'19:15','夜間動物園','搭遊園車再走步道。從市區搭 Grab 約 40 分鐘。',[1.40135,103.789],'Night Safari Singapore'],
+[4,'10:00','星耀樟宜 Jewel','室內瀑布雨漩渦，早午餐和伴手禮。',[1.36022,103.98967],'Jewel Changi Airport Rain Vortex'],
+[4,'14:25','樟宜機場','12:15 報到，14:25 起飛回台灣。',[1.3585,103.9905],'Changi Airport Terminal 1']
+];
+var POIS=[
+['濱海灣金沙',[1.2837,103.86072],'Marina Bay Sands','屋頂有空中花園觀景台。Day 1 會從外面看到。'],
+['摩天觀景輪',[1.28941,103.86313],'Singapore Flyer','亞洲最大的摩天輪之一。'],
+['萊佛士酒店',[1.29468,103.85464],'Raffles Hotel Singapore','新加坡司令調酒的發源地。'],
+['國家美術館',[1.29026,103.85147],'National Gallery Singapore','舊最高法院和市政廳改建，有冷氣。'],
+['福康寧公園',[1.29402,103.84601],'Fort Canning Park','樹洞階梯是熱門拍照點。'],
+['烏節路',[1.30395,103.83191],'ION Orchard','百貨公司一條街。'],
+['環球影城・聖淘沙',[1.2542,103.82267],'Universal Studios Singapore','要排一整天，這次沒排。'],
+['小印度・竹腳中心',[1.30619,103.85061],'Tekka Centre','印度料理和香料市場。'],
+['新加坡植物園',[1.31463,103.81562],'Singapore Botanic Gardens','世界遺產，有國家胡姬花園。'],
+['新加坡動物園',[1.40371,103.79404],'Singapore Zoo','白天的動物園，就在夜間動物園隔壁。'],
+['濱海藝術中心',[1.28964,103.85595],'Esplanade Theatres on the Bay','榴槤造型的屋頂。'],
+['中峇魯',[1.28479,103.83255],'Tiong Bahru Market','老組屋社區，咖啡店很多。'],
+['讚美廣場 CHIJMES',[1.29521,103.85211],'CHIJMES','修道院改建的餐廳酒吧區。'],
+['藝術科學博物館',[1.28614,103.85923],'ArtScience Museum','蓮花造型，有 teamLab 展。'],
+['東海岸',[1.30695,103.93494],'East Coast Lagoon Food Village','海邊的小販中心。']
+];
+var MRT=[
+['Raffles Place 萊佛士坊',1.28348,103.85176],['Clarke Quay 克拉碼頭',1.28826,103.8466],['Chinatown 牛車水',1.28469,103.84414],['Maxwell 麥士威',1.28062,103.84388],['Telok Ayer 直落亞逸',1.28235,103.84827],['Downtown 市中心',1.27951,103.85279],['Bayfront 海灣舫',1.2826,103.85968],['Gardens by the Bay 濱海灣花園',1.27923,103.86795],['City Hall 政府大廈',1.29305,103.85262],['Esplanade 濱海中心',1.29344,103.85553],['Promenade 寶門廊',1.29311,103.86056],['Bugis 武吉士',1.29995,103.85628],['Lavender 勞明達',1.30736,103.86277],['Nicoll Highway 尼誥大道',1.29984,103.86387],['Stadium 體育場',1.30287,103.87535],['Kallang 加冷',1.31147,103.87134],['Aljunied 阿裕尼',1.31645,103.88291],['Mountbatten 蒙巴登',1.30639,103.88244],['Dhoby Ghaut 多美歌',1.2996,103.84555],['Somerset 索美塞',1.30033,103.83913],['Orchard 烏節',1.30313,103.83142],['Little India 小印度',1.30688,103.84917],['Bras Basah 百勝',1.29688,103.85089],['Fort Canning 福康寧',1.29249,103.84435],['Outram Park 歐南園',1.28069,103.83926],['Tanjong Pagar 丹戎巴葛',1.27661,103.84571],['Marina Bay 濱海灣',1.27547,103.85531],['Tiong Bahru 中峇魯',1.28613,103.82696],['Redhill 紅山',1.28964,103.81677],['Queenstown 女皇鎮',1.29462,103.80604],['HarbourFront 港灣',1.26536,103.82155],['Changi Airport 樟宜機場',1.35757,103.98853],['Springleaf 春葉',1.39817,103.81786],['Khatib 卡迪',1.41736,103.83302]
+];
+var AREAS=[
+['駁船碼頭・克拉碼頭',1.2928,103.8462],['牛車水',1.2790,103.8405],['濱海灣',1.2775,103.8600],['市政區',1.2922,103.8560],['甘榜格南・武吉士',1.3048,103.8600],['小印度',1.3085,103.8525],['烏節路',1.3050,103.8350],['加冷・體育城',1.3000,103.8800],['芽籠',1.3160,103.8810],['紅山・中峇魯',1.2835,103.8180],['聖淘沙',1.2500,103.8300],['萬禮・動物園區',1.4090,103.7900],['樟宜',1.3520,103.9800],['東海岸',1.3020,103.9300],['金融區',1.2772,103.8492]
+];
+function gm(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+var map=L.map('map',{zoomControl:false,attributionControl:true,minZoom:11,maxZoom:18}).setView([1.2885,103.853],14);
+L.control.zoom({position:'topleft'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+
+var mapEl=document.getElementById('map');
+function zc(){var z=map.getZoom();mapEl.classList.toggle('z-far',z<13);mapEl.classList.toggle('z-lo',z<15);mapEl.classList.toggle('z-near',z>=16);}
+map.on('zoomend',zc);zc();
+
+function icon(html){return L.divIcon({className:'',html:html,iconSize:[0,0]});}
+AREAS.forEach(function(a){L.marker([a[1],a[2]],{icon:icon('<div class="area">'+esc(a[0])+'</div>'),interactive:false,keyboard:false,zIndexOffset:-900}).addTo(map);});
+MRT.forEach(function(m){
+  L.marker([m[1],m[2]],{icon:icon('<div class="mrt"><b>M</b><span>'+esc(m[0])+'</span></div>'),zIndexOffset:-600,title:m[0]}).addTo(map)
+   .on('click',function(){show({c:'#c8324b',tag:'地鐵站',n:m[0],d:'地鐵 MRT 站。刷信用卡或手機感應就能搭。',q:m[0].split(' ').slice(0,-1).join(' ')+' MRT Station Singapore'});});
+});
+POIS.forEach(function(p){
+  L.marker(p[1],{icon:icon('<div class="poi"><span>'+esc(p[0])+'</span></div>'),zIndexOffset:-300,title:p[0]}).addTo(map)
+   .on('click',function(){show({c:'var(--off)',tag:'這次沒排',n:p[0],d:p[3],q:p[2]});});
+});
+
+var lines={},pins=[],count={};
+STOPS.forEach(function(s){
+  var day=s[0];count[day]=(count[day]||0)+1;
+  (lines[day]=lines[day]||[]).push(s[4]);
+  var el,m=L.marker(s[4],{icon:icon('<div class="pin d'+day+(count[day]%2?'':' L')+'"><span class="dot">'+count[day]+'</span><span class="lbl">'+esc(s[2])+'</span></div>'),zIndexOffset:100+day,title:s[2]}).addTo(map);
+  var o={day:day,t:s[1],n:s[2],d:s[3],p:s[4],q:s[5],m:m,i:count[day]};
+  m.on('click',function(){pick(o);});
+  pins.push(o);
+});
+var poly={};
+Object.keys(lines).forEach(function(d){
+  poly[d]=L.polyline(lines[d],{color:getComputedStyle(document.documentElement).getPropertyValue('--d'+d).trim(),weight:2.5,opacity:.55,dashArray:'2 7',lineCap:'round',interactive:false}).addTo(map);
+});
+var home=L.marker(HOME.p,{icon:icon('<div class="pin home"><span class="dot">⌂</span><span class="lbl">旅館</span></div>'),zIndexOffset:900,title:'旅館'}).addTo(map);
+home.on('click',function(){show({c:'var(--home)',tag:'住宿',n:HOME.n,d:HOME.d,q:HOME.q});mark(null);});
+
+var card=document.getElementById('card'),list=document.getElementById('list'),hint=document.getElementById('hint'),cur=0,sel=null;
+function pe(o){return o.m.getElement()&&o.m.getElement().firstChild;}
+function mark(o){
+  if(sel&&pe(sel))pe(sel).classList.remove('sel');
+  sel=o; if(o&&pe(o))pe(o).classList.add('sel');
+  var bs=list.children;for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',!!o&&bs[i].dataset.i==o.i&&o.day==cur);
+}
+function show(x){
+  card.style.setProperty('--c',x.c);
+  card.innerHTML='<div class="h"><div><span class="tag">'+esc(x.tag)+'</span><h2>'+esc(x.n)+'</h2></div><button type="button" class="x" aria-label="關閉">×</button></div><p>'+esc(x.d)+'</p><a href="'+gm(x.q)+'" target="_blank" rel="noopener">用 Google Maps 開啟 ↗</a>';
+  card.hidden=false;hint.hidden=true;
+  card.querySelector('.x').onclick=function(){card.hidden=true;mark(null);};
+}
+function pick(o){
+  show({c:'var(--d'+o.day+')',tag:DAYS[o.day]+'　'+o.t,n:o.n,d:o.d,q:o.q});
+  mark(o);
+}
+function setDay(d){
+  cur=d;card.hidden=true;mark(null);
+  var tabs=document.querySelectorAll('.tabs button');
+  for(var i=0;i<tabs.length;i++)tabs[i].setAttribute('aria-pressed',tabs[i].dataset.day==d?'true':'false');
+  var pts=[HOME.p];list.innerHTML='';
+  pins.forEach(function(o){
+    var e=pe(o),on=!d||o.day==d;
+    if(e){e.classList.toggle('dim',!on);e.classList.toggle('lit',!!d&&o.day==d);}
+    o.m.setZIndexOffset(on?100+o.day+(d?500:0):-100);
+    if(d&&o.day==d){
+      pts.push(o.p);
+      var b=document.createElement('button');b.type='button';b.dataset.i=o.i;b.style.setProperty('--c','var(--d'+d+')');
+      b.innerHTML='<em>'+o.i+' · '+esc(o.t)+'</em>'+esc(o.n);
+      b.onclick=function(){map.flyTo(o.p,Math.max(map.getZoom(),15),{duration:.6});pick(o);};
+      list.appendChild(b);
+    }
+  });
+  Object.keys(poly).forEach(function(k){poly[k].setStyle({opacity:!d?.45:(k==d?.9:0)});});
+  list.hidden=!d;hint.hidden=!!d;
+  if(d)map.fitBounds(L.latLngBounds(pts),{paddingTopLeft:[95,50],paddingBottomRight:[115,150],maxZoom:16});
+  else map.setView([1.2885,103.853],14);
+}
+var tb=document.querySelectorAll('.tabs button');
+for(var i=0;i<tb.length;i++)tb[i].addEventListener('click',function(){setDay(+this.dataset.day);});
+map.on('click',function(){card.hidden=true;mark(null);});
+var h=location.hash.match(/^#d([1-4])$/); if(h)setDay(+h[1]);
+})();
+</script>
+</body>
+</html>
