@@ -60,6 +60,8 @@ header{flex:none;background:var(--surface);border-bottom:1px solid var(--line);p
 .z-far .mrt{display:none}
 .area{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font-size:14px;font-weight:700;letter-spacing:.2em;color:rgba(22,32,68,.8);text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 8px #fff;pointer-events:none}
 .z-near .area{display:none}
+.z-far .area:not(.wide){display:none}
+#map:not(.z-far) .area.far{display:none}
 
 /* bottom panel */
 #panel{position:absolute;left:0;right:0;bottom:0;z-index:500;padding:0 max(10px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(10px,env(safe-area-inset-left,0px));pointer-events:none;display:flex;flex-direction:column;gap:8px}
@@ -159,7 +161,7 @@ var MRT=[
 ['Raffles Place 萊佛士坊',1.28348,103.85176],['Clarke Quay 克拉碼頭',1.28826,103.8466],['Chinatown 牛車水',1.28469,103.84414],['Maxwell 麥士威',1.28062,103.84388],['Telok Ayer 直落亞逸',1.28235,103.84827],['Downtown 市中心',1.27951,103.85279],['Bayfront 海灣舫',1.2826,103.85968],['Gardens by the Bay 濱海灣花園',1.27923,103.86795],['City Hall 政府大廈',1.29305,103.85262],['Esplanade 濱海中心',1.29344,103.85553],['Promenade 寶門廊',1.29311,103.86056],['Bugis 武吉士',1.29995,103.85628],['Lavender 勞明達',1.30736,103.86277],['Nicoll Highway 尼誥大道',1.29984,103.86387],['Stadium 體育場',1.30287,103.87535],['Kallang 加冷',1.31147,103.87134],['Aljunied 阿裕尼',1.31645,103.88291],['Mountbatten 蒙巴登',1.30639,103.88244],['Dhoby Ghaut 多美歌',1.2996,103.84555],['Somerset 索美塞',1.30033,103.83913],['Orchard 烏節',1.30313,103.83142],['Little India 小印度',1.30688,103.84917],['Bras Basah 百勝',1.29688,103.85089],['Fort Canning 福康寧',1.29249,103.84435],['Outram Park 歐南園',1.28069,103.83926],['Tanjong Pagar 丹戎巴葛',1.27661,103.84571],['Marina Bay 濱海灣',1.27547,103.85531],['Tiong Bahru 中峇魯',1.28613,103.82696],['Redhill 紅山',1.28964,103.81677],['Queenstown 女皇鎮',1.29462,103.80604],['HarbourFront 港灣',1.26536,103.82155],['Changi Airport 樟宜機場',1.35757,103.98853],['Springleaf 春葉',1.39817,103.81786],['Khatib 卡迪',1.41736,103.83302]
 ];
 var AREAS=[
-['駁船碼頭・克拉碼頭',1.2928,103.8462],['牛車水',1.2790,103.8405],['濱海灣',1.2775,103.8600],['市政區',1.2922,103.8560],['甘榜格南・武吉士',1.3048,103.8600],['小印度',1.3085,103.8525],['烏節路',1.3050,103.8350],['加冷・體育城',1.3000,103.8800],['芽籠',1.3160,103.8810],['紅山・中峇魯',1.2835,103.8180],['聖淘沙',1.2500,103.8300],['萬禮・動物園區',1.4090,103.7900],['樟宜',1.3520,103.9800],['東海岸',1.3020,103.9300],['金融區',1.2772,103.8492]
+['駁船碼頭・克拉碼頭',1.2928,103.8462],['牛車水',1.2790,103.8405],['濱海灣',1.2775,103.8600],['市政區',1.2922,103.8560],['甘榜格南・武吉士',1.3048,103.8600],['小印度',1.3085,103.8525],['烏節路',1.3050,103.8350],['加冷・體育城',1.3000,103.8800],['芽籠',1.3160,103.8810],['紅山・中峇魯',1.2835,103.8180],['聖淘沙',1.2500,103.8300],['萬禮・動物園區',1.4090,103.7900],['樟宜',1.3520,103.9800],['東海岸',1.3020,103.9300],['市中心',1.2890,103.8300],['金融區',1.2772,103.8492]
 ];
 function gm(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -173,7 +175,7 @@ function zc(){var z=map.getZoom();mapEl.classList.toggle('z-far',z<13);mapEl.cla
 map.on('zoomend',zc);zc();
 
 function icon(html){return L.divIcon({className:'',html:html,iconSize:[0,0]});}
-AREAS.forEach(function(a){L.marker([a[1],a[2]],{icon:icon('<div class="area">'+esc(a[0])+'</div>'),interactive:false,keyboard:false,zIndexOffset:-900}).addTo(map);});
+AREAS.forEach(function(a){L.marker([a[1],a[2]],{icon:icon('<div class="area'+(/萬禮|樟宜|聖淘沙|東海岸/.test(a[0])?' wide':a[0]=='市中心'?' wide far':'')+'">'+esc(a[0])+'</div>'),interactive:false,keyboard:false,zIndexOffset:-900}).addTo(map);});
 MRT.forEach(function(m){
   L.marker([m[1],m[2]],{icon:icon('<div class="mrt"><b>M</b><span>'+esc(m[0])+'</span></div>'),zIndexOffset:-600,title:m[0]}).addTo(map)
    .on('click',function(){show({c:'#c8324b',tag:'地鐵站',n:m[0],d:'地鐵 MRT 站。刷信用卡或手機感應就能搭。',q:m[0].split(' ').slice(0,-1).join(' ')+' MRT Station Singapore'});});
