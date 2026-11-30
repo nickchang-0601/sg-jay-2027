@@ -11,28 +11,14 @@
 /* Layout: one scrolling column for phones. Sticky day strip on top, a ticket-stub hero for the concert,
    then one timeline per day, then checklist / must-eats / notes. Night sky ground, sunny-day amber as the single accent. */
 :root{
-  color-scheme:dark;
-  --bg:#0e1433; --bg2:#141b42; --surface:#1a2250; --line:#2c3670;
-  --fg:#eef1fb; --muted:#a3acd0;
-  --sun:#ffc857; --on-sun:#2a1c00; --sun-text:#ffd27a;
-  --sky:#86c8f7; --food:#ff9d7a; --rest:#9fe0c0;
+  color-scheme:light;
+  --bg:#f2f5fc; --bg2:#e8edf9; --surface:#ffffff; --line:#d5dcef;
+  --fg:#162044; --muted:#586287;
+  --sun:#f5b93a; --on-sun:#2a1c00; --sun-text:#8a5a00;
+  --sky:#1f6fa8; --food:#b8451f; --rest:#1f7a55;
   --display:"Noto Serif TC","Songti TC",serif;
   --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --mono:"DM Mono",ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
-  color-scheme:light;
-  --bg:#f2f5fc; --bg2:#e8edf9; --surface:#ffffff; --line:#d5dcef;
-  --fg:#162044; --muted:#586287;
-  --sun:#f5b93a; --on-sun:#2a1c00; --sun-text:#8a5a00;
-  --sky:#1f6fa8; --food:#b8451f; --rest:#1f7a55;
-}}
-:root[data-theme="light"]{
-  color-scheme:light;
-  --bg:#f2f5fc; --bg2:#e8edf9; --surface:#ffffff; --line:#d5dcef;
-  --fg:#162044; --muted:#586287;
-  --sun:#f5b93a; --on-sun:#2a1c00; --sun-text:#8a5a00;
-  --sky:#1f6fa8; --food:#b8451f; --rest:#1f7a55;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
