@@ -8,16 +8,26 @@
 <title>新加坡周杰倫演唱會之旅</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&family=DM+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@500&display=swap">
 <style>
 /* One screen: day tabs on top, the map behind, a pull-up sheet with the day's list.
    The map stays pale; the only strong colours are the four day colours. */
 :root{
   color-scheme:light;
-  --bg:#f2f5fc; --surface:#fff; --line:#dde3f1; --fg:#162044; --muted:#5b6588; --soft:#eef2fa;
-  --d1:#2f6fd6; --d2:#e07b00; --d3:#1f9a6b; --d4:#8b55d9; --home:#162044; --off:#98a0b8;
-  --sun:#f5b93a; --on-sun:#2a1c00;
-  --display:"Noto Serif TC","Songti TC",serif;
+  /* surface */
+  --bg:#f0f9ff; --surface:#ffffff; --soft:#eaf4fb; --line:#d3e6f3;
+  /* text */
+  --fg:#0c4a6e; --muted:#475569;
+  /* brand */
+  --primary:#0369a1; --accent:#ea580c; --accent-soft:#fff1e6; --accent-fg:#9a3412;
+  --sun:#fbbf24; --on-sun:#422006;
+  /* days: each passes 4.5:1 with white text */
+  --d1:#2563eb; --d2:#c2410c; --d3:#047857; --d4:#7c3aed; --home:#0c4a6e; --off:#94a3b8;
+  /* scale */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
+  --r-sm:10px; --r-md:14px; --r-lg:18px; --r-pill:999px;
+  --e1:0 1px 3px rgba(12,74,110,.10); --e2:0 4px 14px rgba(12,74,110,.12); --e3:0 -6px 24px rgba(12,74,110,.14);
+  --display:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --mono:"DM Mono",ui-monospace,Menlo,monospace;
 }
@@ -185,6 +195,105 @@ h2.pg{font-family:var(--display);font-size:20px;margin:18px 0 10px}
 .hero .ticket .cd b{font-family:var(--mono);font-size:22px;display:inline}
 #dtabs{flex:none;margin:0;background:var(--surface);border-bottom:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
 .sh .t b{font-size:17px}
+
+/* ---- redesign pass: 4/8 spacing, one type scale (12 14 16 18 24), 44px targets, SVG icons ---- */
+body{font-size:16px;line-height:1.6}
+svg{display:block}
+.nav button{min-height:48px;padding:var(--s3) var(--s1) 10px;font-size:16px}
+.nav button[aria-pressed="true"]{color:var(--primary);border-bottom-color:var(--accent)}
+
+.hero{background:var(--bg);padding:var(--s5) max(var(--s4),env(safe-area-inset-right,0px)) var(--s4) max(var(--s4),env(safe-area-inset-left,0px))}
+.hero .hd{display:block}
+.hero h1{font-size:24px;font-weight:700;line-height:1.3;letter-spacing:.01em}
+.hero .meta{font:500 14px/1.5 var(--mono);color:var(--muted);margin-top:var(--s1);white-space:normal}
+.gig{margin-top:var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--e1);padding:var(--s5);display:grid;grid-template-columns:1fr auto;gap:var(--s4);align-items:center}
+.gig .eyebrow{display:inline-block;background:var(--accent-soft);color:var(--accent-fg);font-size:12px;font-weight:700;letter-spacing:.08em;padding:2px 10px;border-radius:var(--r-pill)}
+.gig h2{font-size:24px;font-weight:700;line-height:1.3;margin:var(--s2) 0 0}
+.gig .sub{color:var(--muted);font-size:14px;margin-top:2px}
+.gig .facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:var(--s3);margin:0;padding-top:var(--s4);border-top:1px solid var(--line)}
+.gig .facts div{min-width:0}
+.gig dt{font-size:12px;color:var(--muted);line-height:1.4}
+.gig dd{margin:0;font-size:16px;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums}
+.gig .cd{align-self:center;min-width:88px;background:var(--sun);color:var(--on-sun);border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--s3) var(--s3);text-align:center}
+.gig .cd b{font:500 32px/1.1 var(--mono);display:block}
+.gig .cd span{font-size:12px;font-weight:700;margin-top:var(--s1)}
+/* a day is selected: the summary folds to one line so the map gets the room */
+.has-day .hero{padding-block:var(--s3) var(--s2)}
+.has-day .hero .hd,.has-day .gig .sub,.has-day .gig .facts,.has-day .gig .eyebrow{display:none}
+.has-day .gig{margin-top:0;padding:var(--s2) var(--s2) var(--s2) var(--s4);box-shadow:none}
+.has-day .gig h2{font-size:16px;margin:0}
+.has-day .gig h2::after{content:" · 1/9 19:30";font-weight:500;color:var(--muted)}
+.has-day .gig .cd{flex-direction:row;gap:var(--s1);min-width:0;padding:var(--s1) var(--s3);border-radius:var(--r-pill);align-items:baseline}
+.has-day .gig .cd b{font-size:16px}
+.has-day .gig .cd span{margin:0}
+
+#dtabs{background:var(--bg);border-bottom:0;gap:var(--s2);padding:0 max(var(--s4),env(safe-area-inset-right,0px)) var(--s3) max(var(--s4),env(safe-area-inset-left,0px))}
+.tabs button{min-height:44px;padding:0 var(--s4);font-size:14px;border:1px solid var(--line);gap:var(--s2);box-shadow:var(--e1)}
+.tabs button i{width:8px;height:8px}
+.stage{border-top:1px solid var(--line)}
+
+.fab{width:44px;height:44px;right:var(--s3);top:var(--s3);display:flex;align-items:center;justify-content:center;color:var(--primary);border:1px solid var(--line);box-shadow:var(--e2)}
+.fab svg{width:20px;height:20px}
+#toast{font-size:14px;padding:var(--s2) var(--s4);border-radius:var(--r-pill);box-shadow:var(--e2)}
+
+.pin .c{width:36px;height:36px;box-shadow:var(--e2);color:var(--c)}
+.pin .c svg{width:18px;height:18px}
+.pin.home .c{color:#fff;border-radius:var(--r-sm)}
+.pin .n{font-size:11px}
+.pin .l{font-size:12px;padding:1px var(--s2);box-shadow:var(--e1)}
+
+.sheet{border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:var(--e3)}
+.grab{padding:var(--s2) var(--s4) var(--s2);min-height:44px}
+.grab::before{margin-bottom:var(--s3)}
+.sh{align-items:center}
+.sh .t small{font-size:12px;line-height:1.5}
+.sh .t b{font-size:18px;font-weight:700;line-height:1.4}
+.sh a{min-height:36px;display:flex;align-items:center;padding:0 var(--s4);font-size:14px;border-radius:var(--r-pill)}
+.sc{padding:var(--s2) max(var(--s4),env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + var(--s6)) max(var(--s4),env(safe-area-inset-left,0px))}
+.note{font-size:14px;line-height:1.6;margin:0 0 var(--s3)}
+
+.rows button{grid-template-columns:48px 32px 1fr auto;gap:var(--s3);padding:var(--s3) 0;min-height:56px}
+.rows time{font-size:14px}
+.rows .ic{width:32px;height:32px;border-width:2px;color:var(--c)}
+.rows .ic svg{width:16px;height:16px}
+.rows .txt .ic{color:var(--muted)}
+.rows .nm{font-size:16px;line-height:1.4}
+.tag{font-size:12px;padding:2px 10px;line-height:1.5}
+.tag.todo{background:var(--accent-soft);color:var(--accent-fg)}
+.rows .more{padding:0 0 var(--s4) 104px;font-size:14px;line-height:1.6}
+.rows .more a{margin-top:var(--s2);font-size:14px;min-height:32px;line-height:32px}
+
+.days{gap:var(--s3)}
+.days button{border-radius:var(--r-md);border-left-width:4px;padding:var(--s4);box-shadow:var(--e1)}
+.days small{font-size:12px;line-height:1.5}
+.days b{font-size:18px;font-weight:700;line-height:1.4;margin-top:2px}
+.days span{font-size:14px;line-height:1.5;margin-top:var(--s1)}
+h3.sec{font-size:14px;letter-spacing:.04em;margin:var(--s6) 0 var(--s3)}
+.off{gap:var(--s2)}
+.off button{border-radius:var(--r-sm);padding:var(--s3);min-height:64px}
+.off b{font-size:14px}
+.key{gap:var(--s4);margin-top:var(--s5)}
+
+h2.pg{font-size:24px;font-weight:700;margin:var(--s6) 0 var(--s4)}
+.card{border-radius:var(--r-md);padding:var(--s4);margin-bottom:var(--s3);box-shadow:var(--e1)}
+.card h4{font-size:14px;letter-spacing:0}
+.fl{margin-top:var(--s3)}
+.fl b{font-size:24px}
+.fl small,.card small{font-size:14px;line-height:1.5}
+.card .name{font-size:16px;margin-top:var(--s2)}
+.check{gap:var(--s3)}
+.check label{border-radius:var(--r-md);padding:var(--s4);gap:var(--s3);box-shadow:var(--e1);min-height:56px}
+.check input{width:22px;height:22px;accent-color:var(--primary)}
+.check span{font-size:14px}
+.check .who{color:var(--accent-fg)}
+.eat{gap:var(--s3)}
+.eat .card{padding:var(--s3) var(--s4)}
+.eat i{font-size:12px}
+.eat span{font-size:14px}
+.notes li{font-size:16px;gap:var(--s3);padding-bottom:var(--s3)}
+.notes{gap:var(--s3)}
+.foot{font-size:14px;margin-top:var(--s6)}
+button:active{opacity:.85}
 </style>
 </head>
 <body>
@@ -198,11 +307,23 @@ h2.pg{font-family:var(--display);font-size:20px;margin:18px 0 10px}
 </header>
 
 <main class="view trip" id="v-trip">
-  <section class="hero">
-    <div class="hd"><h1>四天三夜總覽</h1><p class="meta">2027.01.08 – 01.11 · 8 人</p></div>
-    <div class="ticket">
-      <div><p class="k">重頭戲 · 01.09 SAT 19:30</p><b>周杰倫演唱會</b><span>嘉年華 II「晴天」· 新加坡國家體育場</span></div>
-      <div class="cd" id="cd"></div>
+  <section class="hero" id="hero">
+    <div class="hd">
+      <h1>新加坡四天三夜</h1>
+      <p class="meta">2027.01.08 – 01.11 · 8 人</p>
+    </div>
+    <div class="gig">
+      <div class="gig-main">
+        <span class="eyebrow">重頭戲</span>
+        <h2>周杰倫演唱會</h2>
+        <p class="sub">嘉年華 II「晴天」</p>
+      </div>
+      <div class="cd" id="cd" aria-live="off"></div>
+      <dl class="facts">
+        <div><dt>日期</dt><dd>1/9（六）</dd></div>
+        <div><dt>開演</dt><dd>19:30</dd></div>
+        <div><dt>地點</dt><dd>國家體育場</dd></div>
+      </dl>
     </div>
   </section>
   <div class="tabs" id="dtabs" role="group" aria-label="選擇日期">
@@ -214,7 +335,7 @@ h2.pg{font-family:var(--display);font-size:20px;margin:18px 0 10px}
   </div>
 <div class="stage" id="stage">
   <div id="map"></div>
-  <button type="button" class="fab" id="locate" aria-label="顯示我的位置" title="我在哪">◎</button>
+  <button type="button" class="fab" id="locate" aria-label="顯示我的位置" title="我在哪"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
   <div id="toast" hidden></div>
   <section class="sheet" id="sheet" aria-label="行程清單">
     <div class="grab" id="grab"><div class="sh" id="sh"></div></div>
@@ -281,7 +402,7 @@ h2.pg{font-family:var(--display);font-size:20px;margin:18px 0 10px}
 <script>
 (function(){
 var HOME=[1.28795,103.8493], HOMEQ='Cube Social Boutique Capsule Hotel Boat Quay';
-var IC={eat:'🍜',see:'📸',rest:'☕',show:'🎤',fly:'✈️',bar:'🍸',home:'🏨',go:'🚕'};
+var IC={eat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v6a2 2 0 0 0 4 0V3M7 3v18M17 3c-2 2-3 5-3 9h3m0-9v18"/></svg>',see:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>',rest:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>',show:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>',fly:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l7 3 3 7zM10 14l5-5"/></svg>',bar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14l-7 8zM12 12v8M8 20h8"/></svg>',home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V7M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5M7 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>',go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4M4 16h16M6 16v2M18 16v2M4 12h16"/></svg>'};
 // item: [time, name, category, tag, tagKind, description, [lat,lng] | 'home' | null, Google Maps query]
 var DAYS=[
 {id:1,date:'1/8（五）',title:'抵達＋濱海灣夜景',hi:'松發肉骨茶 · 魚尾獅 · 超級樹燈光秀 · 老巴剎沙嗲',note:'下飛機先吃一碗肉骨茶，傍晚看魚尾獅，晚上看燈光秀配沙嗲。',items:[
@@ -385,13 +506,13 @@ DAYS.forEach(function(d){
   });
   poly[d.id]=L.polyline(line,{color:getComputedStyle(document.documentElement).getPropertyValue('--d'+d.id).trim(),weight:3,opacity:0,lineCap:'round',lineJoin:'round',interactive:false}).addTo(map);
 });
-var home=L.marker(HOME,{icon:icon('<div class="pin home"><div class="c">🏨</div><span class="l">旅館</span></div>'),zIndexOffset:900,title:'旅館'}).addTo(map);
+var home=L.marker(HOME,{icon:icon('<div class="pin home"><div class="c">'+IC.home+'</div><span class="l">旅館</span></div>'),zIndexOffset:900,title:'旅館'}).addTo(map);
 home.on('click',function(){toast('旅館：Cube Boutique Capsule @ Boat Quay');});
 function pe(m){var e=m.getElement();return e&&e.firstChild;}
 
 /* ---------- sheet ---------- */
 var sheet=$('sheet'),stage=$('stage'),sh=$('sh'),sc=$('sc'),cur=0,sel=null,selPoi=null;
-function snaps(){var H=stage.clientHeight;return [Math.min(96,H*.3),Math.round(H*.48),H-6];}
+function snaps(){var H=stage.clientHeight;return [Math.min(96,H*.3),Math.round(H*(cur?.5:.42)),H-6];}
 function setH(px,anim){sheet.classList.toggle('drag',!anim);sheet.style.height=px+'px';}
 function sheetH(){return sheet.getBoundingClientRect().height;}
 function snapTo(i){setH(snaps()[i],true);}
@@ -462,7 +583,7 @@ function renderDay(d){
 function renderAll(){
   sheet.style.setProperty('--c','var(--home)');
   var show=new Date('2027-01-09T19:30:00+08:00'),now=new Date(),n=Math.floor((show-now)/86400000);
-  var cd=now>show?'已結束':(n<1?'<b>今晚</b>':'還有<br><b>'+n+'</b> 天');
+  var cd=now>show?'<span>已結束</span>':(n<1?'<b>今晚</b><span>開演</span>':'<b>'+n+'</b><span>天後開演</span>');
   $('cd').innerHTML=cd;
   sh.innerHTML='<div class="t"><b>點一天，地圖只亮那天的點</b></div>';
   var h='<div class="days" style="margin-top:4px">';
@@ -477,6 +598,7 @@ function renderAll(){
 }
 function setDay(d,keepView){
   clearSel();cur=d;
+  $('v-trip').classList.toggle('has-day',!!d);
   var tabs=document.querySelectorAll('#dtabs button');
   for(var i=0;i<tabs.length;i++){var onT=tabs[i].dataset.day==d;tabs[i].setAttribute('aria-pressed',onT?'true':'false');if(onT&&tabs[i].scrollIntoView)tabs[i].scrollIntoView({inline:'nearest',block:'nearest'});}
   var pts=[HOME];
@@ -492,7 +614,8 @@ function setDay(d,keepView){
   Object.keys(poly).forEach(function(k){poly[k].setStyle({opacity:d&&k==d?.75:0});});
   if(d){renderDay(DAYS[d-1]);if(sheetH()<snaps()[1]-20||sheetH()>snaps()[1]+20)snapTo(1);}
   else renderAll();
-  if(!keepView)setTimeout(function(){if(d)fit(pts);else{map.setView([1.2885,103.853],14);}},d?240:0);
+  setTimeout(function(){kick();snapTo(1);},20);
+  if(!keepView)setTimeout(function(){if(d)fit(pts);else{map.setView([1.2885,103.853],14);}},280);
 }
 
 /* ---------- small things ---------- */
