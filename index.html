@@ -304,6 +304,12 @@ button:active{opacity:.85}
 .z-mid .pin .c{width:28px;height:28px;border-width:2.5px}
 .z-mid .pin .c svg{width:14px;height:14px}
 .z-mid .pin .n{min-width:15px;height:15px;line-height:15px;font-size:10px;left:-5px;top:-5px}
+
+/* cards with their own map link */
+.off li{display:flex;flex-direction:column;background:var(--soft);border-radius:var(--r-sm)}
+.off.near li{background:var(--surface);border:1px dashed var(--line)}
+.off li button,.off.near li button{background:none;border:0;flex:1;min-height:0;padding:var(--s3) var(--s3) var(--s1)}
+.off a.gm{padding:var(--s1) var(--s3) var(--s3);font-size:13px;font-weight:700;min-height:36px;display:flex;align-items:center}
 </style>
 </head>
 <body>
@@ -430,7 +436,7 @@ var DAYS=[
  ['09:30','亞坤咖椰吐司','eat','免訂位','','遠東廣場創始店。點套餐：咖椰吐司、半熟蛋、Kopi。走路約 10 分鐘。',[1.28372,103.8479],'Ya Kun Kaya Toast Far East Square 18 China Street'],
  ['10:30','佛牙寺・牛車水','see','免費','ok','佛牙寺、寶塔街、彩色店屋，邊走邊拍。',[1.28151,103.84419],'Buddha Tooth Relic Temple Singapore'],
  ['12:00','麥士威熟食中心','eat','免訂位','','小販中心，各自挑想吃的。最有名的是天天海南雞飯，排隊的人分一組去排。',[1.28035,103.84474],'Maxwell Food Centre'],
- ['13:30','回旅館休息，或去中峇魯喝咖啡','home','二選一','','吃飽分兩路。想休息的回旅館睡午覺；想坐咖啡廳的搭 Grab 約 10 分鐘到中峇魯，老組屋社區裡很多咖啡店，例如 Tiong Bahru Bakery。16:00 前回到旅館，洗澡、換上演唱會的衣服。','home',HOMEQ],
+ ['13:30','回旅館休息，或去中峇魯喝咖啡','home','二選一','','吃飽分兩路。想休息的回旅館睡午覺；想坐咖啡廳的搭 Grab 約 10 分鐘到中峇魯，老組屋社區裡很多咖啡店，例如 Tiong Bahru Bakery。16:00 前回到旅館，洗澡、換上演唱會的衣服。','home','',[['中峇魯 Tiong Bahru Bakery 的 Google Maps','Tiong Bahru Bakery Eng Hoon Street'],['旅館的 Google Maps',HOMEQ]]],
  ['17:00','出發去國家體育場','go','','','搭地鐵到環線 Stadium 站，約 30 分鐘。包包越小越好。',null,''],
  ['17:30','晚餐：Kallang Wave Mall','eat','免訂位','','體育場旁邊的商場，有美食街和餐廳。演唱會前在這裡吃飽，散場後還有宵夜。',[1.30355,103.87278],'Kallang Wave Mall'],
  ['19:30','周杰倫演唱會','show','憑票入場','ok','新加坡國家體育場。18:30 前進場找位子，散場大約 22:00。',[1.30449,103.87434],'Singapore National Stadium'],
@@ -469,7 +475,7 @@ var POIS=[
 ['天福宮','廟宇',[1.28142,103.84745],'Thian Hock Keng Temple','很老的福建廟，建築很漂亮。'],
 ['福康寧公園','拍照',[1.29402,103.84601],'Fort Canning Park','樹洞階梯是熱門拍照點。'],
 ['舊機場路小販中心','美食',[1.30827,103.88586],'Old Airport Road Food Centre','在地人很愛的小販中心。'],
-['中峇魯','街區',[1.28479,103.83255],'Tiong Bahru Market','老組屋社區，咖啡店很多。'],
+['中峇魯','街區',[1.28479,103.83255],'Tiong Bahru Market','老組屋社區，咖啡店很多。這個點是中峇魯市場。'],
 ['武吉士街','逛街',[1.29938,103.85579],'Bugis Street','賣紀念品和小吃的市集。'],
 ['小印度','街區',[1.30619,103.85061],'Tekka Centre','印度料理和香料市場。'],
 ['萊佛士酒店','地標',[1.29468,103.85464],'Raffles Hotel Singapore','新加坡司令調酒的發源地。'],
@@ -480,7 +486,7 @@ var POIS=[
 ['珍寶海鮮','餐廳',[1.28931,103.84409],'JUMBO Seafood Riverside Point','辣椒螃蟹名店，價位高，要訂位。'],
 ['BK Eating House','小販',[1.28788,103.84874],'BK Eating House 21 South Bridge Road','旅館旁 24 小時的咖啡店，肉脞麵。'],
 ['味香園甜品','甜點',[1.28329,103.8433],'Mei Heong Yuen Dessert Temple Street','老字號糖水店，芒果雪花冰。'],
-['Tiong Bahru Bakery','咖啡',[1.28445,103.83365],'Tiong Bahru Bakery Eng Hoon Street','中峇魯的人氣麵包咖啡店，可頌有名。'],
+['中峇魯 Tiong Bahru Bakery','咖啡',[1.28445,103.83365],'Tiong Bahru Bakery Eng Hoon Street','中峇魯的人氣麵包咖啡店，可頌有名。'],
 ['了凡油雞飯','小販',[1.28311,103.84292],'Hawker Chan Smith Street','拿過米其林一星的油雞飯。'],
 ['南洋老咖啡','咖啡',[1.28181,103.8449],'Nanyang Old Coffee South Bridge Road','傳統南洋咖啡和咖椰吐司。'],
 ['東興餅家','甜點',[1.28158,103.845],'Tong Heng Confectionery','老字號蛋撻。'],
@@ -502,7 +508,7 @@ var NEAR={
 };
 var EAT={
 1:['珍寶海鮮','BK Eating House'],
-2:['Tiong Bahru Bakery','味香園甜品','了凡油雞飯','南洋老咖啡','東興餅家','BK Eating House'],
+2:['中峇魯 Tiong Bahru Bakery','味香園甜品','了凡油雞飯','南洋老咖啡','東興餅家','BK Eating House'],
 3:['Zam Zam','% Arabica','Atlas','瑞春點心','剪刀剪咖哩飯','Chong Pang 椰漿飯'],
 4:['東海岸小販中心']
 };
@@ -630,7 +636,7 @@ function renderDay(d){
   d.items.forEach(function(it){
     var pinned=Array.isArray(it[6]);
     h+='<li data-i="'+it.idx+'"'+(pinned?'':' class="txt"')+'><button type="button"><time>'+it[0]+'</time><span class="ic">'+IC[it[2]]+'</span><span class="nm">'+esc(it[1])+'</span>'+(it[3]?'<span class="tag '+it[4]+'">'+esc(it[3])+'</span>':'<span></span>')+'</button>'
-      +'<div class="more">'+esc(it[5])+(it[7]?'<br><a href="'+gm(it[7])+'" target="_blank" rel="noopener">用 Google Maps 開啟 ↗</a>':'')+'</div></li>';
+      +'<div class="more">'+esc(it[5])+(it[7]?'<br><a href="'+gm(it[7])+'" target="_blank" rel="noopener">用 Google Maps 開啟 ↗</a>':'')+(it[8]||[]).map(function(x){return '<br><a href="'+gm(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+' ↗</a>';}).join('')+'</div></li>';
   });
   h+='</ol>';
   var stops=[{n:'旅館',p:HOME}].concat(d.items.filter(function(it){return Array.isArray(it[6]);}).map(function(it){return {n:it[1].replace(/^(晚餐|宵夜)：/,''),p:it[6]};}));
@@ -642,7 +648,7 @@ function renderDay(d){
       var best=null,bd=1e9;
       stops.forEach(function(st){var m=dist(st.p,o.p[2]);if(m<bd){bd=m;best=st;}});
       var far=bd<950?Math.round(bd/50)*50+' 公尺':(bd/1000).toFixed(1)+' 公里';
-      h+='<li><button type="button" data-p="'+o.i+'"><b>'+esc(o.p[0])+' <span class="tag" style="display:inline-block">'+esc(o.p[1])+'</span></b><span>'+esc(o.p[4])+'</span><em>離'+esc(best.n)+'直線約 '+far+'</em></button></li>';
+      h+='<li><button type="button" data-p="'+o.i+'"><b>'+esc(o.p[0])+' <span class="tag" style="display:inline-block">'+esc(o.p[1])+'</span></b><span>'+esc(o.p[4])+'</span><em>離'+esc(best.n)+'直線約 '+far+'</em></button><a class="gm" href="'+gm(o.p[3])+'" target="_blank" rel="noopener">Google Maps ↗</a></li>';
     });
     h+='</ul>';
   });
@@ -661,7 +667,7 @@ function renderAll(){
   var h='<div class="days" style="margin-top:4px">';
   DAYS.forEach(function(d){h+='<button type="button" data-d="'+d.id+'" style="--c:var(--d'+d.id+')"><small>Day '+d.id+' · '+d.date+'</small><b>'+esc(d.title)+'</b><span>'+esc(d.hi)+'</span></button>';});
   h+='</div><h3 class="sec">這次沒排到的地方</h3><ul class="off">';
-  POIS.forEach(function(p,i){h+='<li><button type="button" data-p="'+i+'"><b>'+esc(p[0])+' <span class="tag" style="display:inline-block">'+esc(p[1])+'</span></b><span>'+esc(p[4])+'</span></button></li>';});
+  POIS.forEach(function(p,i){h+='<li><button type="button" data-p="'+i+'"><b>'+esc(p[0])+' <span class="tag" style="display:inline-block">'+esc(p[1])+'</span></b><span>'+esc(p[4])+'</span></button><a class="gm" href="'+gm(p[3])+'" target="_blank" rel="noopener">Google Maps ↗</a></li>';});
   h+='</ul><div class="key"><span><i class="k1"></i>這次會去</span><span><i class="k4"></i>旅館</span><span><i class="k2"></i>沒排到</span><span><i class="k3"></i>地鐵站</span></div>';
   sc.innerHTML=h;
   var b=sc.querySelectorAll('.days button');for(var i=0;i<b.length;i++)b[i].addEventListener('click',function(){setDay(+this.dataset.d);});
