@@ -294,6 +294,12 @@ h2.pg{font-size:24px;font-weight:700;margin:var(--s6) 0 var(--s4)}
 .notes{gap:var(--s3)}
 .foot{font-size:14px;margin-top:var(--s6)}
 button:active{opacity:.85}
+
+/* on-the-way places */
+.off.near button{background:var(--surface);border:1px dashed var(--line)}
+.off em{display:block;font-style:normal;font-size:12px;line-height:1.5;color:var(--c);margin-top:var(--s1);font-weight:500}
+.poi.near{color:var(--fg)}
+.poi.near::before{border-color:var(--c);width:12px;height:12px;border-width:3px}
 </style>
 </head>
 <body>
@@ -405,13 +411,14 @@ var HOME=[1.28795,103.8493], HOMEQ='Cube Social Boutique Capsule Hotel Boat Quay
 var IC={eat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v6a2 2 0 0 0 4 0V3M7 3v18M17 3c-2 2-3 5-3 9h3m0-9v18"/></svg>',see:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>',rest:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>',show:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>',fly:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l7 3 3 7zM10 14l5-5"/></svg>',bar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14l-7 8zM12 12v8M8 20h8"/></svg>',home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V7M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5M7 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>',go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4M4 16h16M6 16v2M18 16v2M4 12h16"/></svg>'};
 // item: [time, name, category, tag, tagKind, description, [lat,lng] | 'home' | null, Google Maps query]
 var DAYS=[
-{id:1,date:'1/8（五）',title:'抵達＋濱海灣夜景',hi:'松發肉骨茶 · 魚尾獅 · 超級樹燈光秀 · 老巴剎沙嗲',note:'下飛機先吃一碗肉骨茶，傍晚看魚尾獅，晚上看燈光秀配沙嗲。',items:[
+{id:1,date:'1/8（五）',title:'抵達＋濱海灣夜景',hi:'松發肉骨茶 · 魚尾獅 · 金沙晚餐 · 超級樹燈光秀',note:'下飛機先吃肉骨茶，傍晚看魚尾獅，六點吃晚餐，吃飽再去看 19:45 的燈光秀。',items:[
  ['13:05','抵達樟宜機場','fly','','','入境、領行李後搭 Grab 到旅館，約 25 分鐘，8 個人分兩台。搭地鐵到 Raffles Place 站約 50 分鐘。',[1.36271,103.98953],'Changi Airport Terminal 1'],
  ['15:00','旅館 Check-in','home','','','放行李、換短袖。','home',HOMEQ],
  ['15:30','松發肉骨茶','eat','免訂位','','胡椒味的新加坡式肉骨茶，湯可以一直續。旅館走路約 5 分鐘。',[1.28902,103.84771],'Song Fa Bak Kut Teh 11 New Bridge Road'],
  ['17:00','魚尾獅公園','see','免費','ok','沿新加坡河散步過去約 10 分鐘。傍晚最好拍，對面就是金沙酒店。',[1.28569,103.85416],'Merlion Park Singapore'],
- ['18:30','濱海灣花園・超級樹','see','免費','ok','搭 Grab 約 10 分鐘。超級樹免費；雲霧林、花穹兩個冷室要另外買票。19:45 燈光秀，約 15 分鐘，躺在樹下看，錯過還有 20:45 一場。',[1.282,103.86394],'Supertree Grove Gardens by the Bay'],
- ['21:00','老巴剎沙嗲街','eat','免訂位','','封街擺桌的沙嗲攤，配啤酒。裡面的美食廣場什麼都有。從 Bayfront 站搭一站到 Downtown 站，吃完走回旅館約 12 分鐘。',[1.28062,103.85048],'Lau Pa Sat Satay Street']
+ ['18:00','晚餐：金沙美食街','eat','免訂位','','濱海灣金沙購物中心地下的美食街 Rasapura Masters，海南雞飯、叻沙、肉骨茶都有，各自挑。從魚尾獅沿海灣走過去約 20 分鐘，或搭 Grab 5 分鐘。',[1.28402,103.85887],'Rasapura Masters Marina Bay Sands'],
+ ['19:15','濱海灣花園・超級樹','see','免費','ok','吃飽從金沙走空橋過去約 10 分鐘。19:45 燈光秀，約 15 分鐘，躺在樹下看，錯過還有 20:45 一場。雲霧林、花穹兩個冷室要另外買票。',[1.282,103.86394],'Supertree Grove Gardens by the Bay'],
+ ['21:00','宵夜：老巴剎沙嗲街','eat','自由參加','','還吃得下的人一起去。封街擺桌的沙嗲攤，配啤酒。從 Bayfront 站搭一站到 Downtown 站，吃完走回旅館約 12 分鐘。',[1.28062,103.85048],'Lau Pa Sat Satay Street']
 ]},
 {id:2,date:'1/9（六）',title:'演唱會日',hi:'亞坤 · 牛車水 · 19:30 周杰倫 · 芽籠宵夜',note:'白天只在旅館走路圈活動，下午回去休息，把體力留給晚上。',items:[
  ['09:30','亞坤咖椰吐司','eat','免訂位','','遠東廣場創始店。點套餐：咖椰吐司、半熟蛋、Kopi。走路約 10 分鐘。',[1.28372,103.8479],'Ya Kun Kaya Toast Far East Square 18 China Street'],
@@ -419,7 +426,8 @@ var DAYS=[
  ['12:00','麥士威熟食中心','eat','免訂位','','小販中心，各自挑想吃的。最有名的是天天海南雞飯，排隊的人分一組去排。',[1.28035,103.84474],'Maxwell Food Centre'],
  ['13:30','味香園甜品','rest','免訂位','','牛車水的老字號糖水店，芒果雪花冰、摩摩喳喳。吹冷氣坐一下。',[1.28329,103.8433],'Mei Heong Yuen Dessert Temple Street'],
  ['14:30','回旅館休息','home','','','睡午覺、洗澡、換上演唱會的衣服。','home',HOMEQ],
- ['17:00','出發去國家體育場','go','','','搭地鐵到環線 Stadium 站，約 30 分鐘。旁邊的 Kallang Wave Mall 有美食街，先墊肚子。包包越小越好。',null,''],
+ ['17:00','出發去國家體育場','go','','','搭地鐵到環線 Stadium 站，約 30 分鐘。包包越小越好。',null,''],
+ ['17:30','晚餐：Kallang Wave Mall','eat','免訂位','','體育場旁邊的商場，有美食街和餐廳。演唱會前在這裡吃飽，散場後還有宵夜。',[1.30355,103.87278],'Kallang Wave Mall'],
  ['19:30','周杰倫演唱會','show','憑票入場','ok','新加坡國家體育場。18:30 前進場找位子，散場大約 22:00。',[1.30449,103.87434],'Singapore National Stadium'],
  ['22:30','芽籠九巷宵夜','eat','免訂位','','散場地鐵站會塞爆，直接走路約 20 分鐘到芽籠。砂鍋田雞粥配宮保田雞，隔壁的牛肉河粉也很有名。備案：回旅館旁 24 小時的 BK Eating House。',[1.31218,103.87655],'Geylang Lor 9 Fresh Frog Porridge 235 Geylang Road'],
  ['00:00','克拉碼頭','bar','自由參加','','Nick 會跟朋友去喝酒、跑夜店，想跟的一起來，想睡的搭 Grab 回旅館。',[1.28864,103.84657],'Clarke Quay Singapore']
@@ -430,32 +438,50 @@ var DAYS=[
  ['14:30','哈芝巷','see','免費','ok','滿牆塗鴉的小巷、小店和選物店，隨意逛。',[1.30123,103.85873],'Haji Lane Singapore'],
  ['15:00','蘇丹回教堂','see','免費','ok','金色圓頂，甘榜格南的地標。',[1.30198,103.85929],'Sultan Mosque Singapore'],
  ['15:30','咖啡店或甜點','rest','','','哈芝巷一帶很多選擇：Nirvana 甜品店、Momolato 義式冰淇淋。想吃鹹的去回教堂對面的 Zam Zam 吃印度煎餅。',null,''],
- ['17:30','出發去夜間動物園','go','','','搭 Grab 約 40 分鐘。入口一帶有餐廳，到了先簡單吃晚餐。',null,''],
+ ['17:30','出發去夜間動物園','go','','','搭 Grab 約 40 分鐘。',null,''],
+ ['18:15','晚餐：夜間動物園入口','eat','免訂位','','入口的 Ulu Ulu Safari Restaurant 傍晚就開，有新加坡小吃和自助餐。吃飽剛好 19:15 入園。',null,''],
  ['19:15','夜間動物園','see','待買票','todo','先搭遊園車繞一圈，約 40 分鐘，再挑一兩條步道慢慢走。開到午夜，不用趕。',[1.40135,103.789],'Night Safari Singapore'],
  ['22:00','回旅館','home','','','門口排計程車或叫 Grab。','home',HOMEQ]
 ]},
 {id:4,date:'1/11（一）',title:'星耀樟宜＋回家',hi:'星耀樟宜 · 14:25 起飛',note:'最後一天不排景點，提早到機場逛星耀樟宜。',items:[
  ['09:00','退房，出發去機場','home','','','搭 Grab 約 25 分鐘。','home',HOMEQ],
- ['10:00','星耀樟宜 Jewel','see','免費','ok','全世界最高的室內瀑布「雨漩渦」，10:00 開始放水。這裡吃早午餐、買伴手禮。',[1.36022,103.98967],'Jewel Changi Airport Rain Vortex'],
+ ['10:00','星耀樟宜 Jewel：早午餐','see','免費','ok','全世界最高的室內瀑布「雨漩渦」，10:00 開始放水。到了先吃早午餐，再逛街買伴手禮。',[1.36022,103.98967],'Jewel Changi Airport Rain Vortex'],
  ['12:15','報到、託運、出境','go','','','從 Jewel 走到航廈約 10 分鐘。',null,''],
  ['14:25','起飛回台灣','fly','','','19:05 抵達桃園。',[1.3585,103.9905],'Changi Airport Terminal 1']
 ]}];
 var POIS=[
-['濱海灣金沙','地標',[1.2837,103.86072],'Marina Bay Sands','屋頂有觀景台。Day 1 會從外面看到。'],
+['濱海灣金沙觀景台','地標',[1.2837,103.86072],'Marina Bay Sands SkyPark Observation Deck','57 樓的觀景台，要買票。'],
 ['摩天觀景輪','景點',[1.28941,103.86313],'Singapore Flyer','亞洲最大的摩天輪之一。'],
-['萊佛士酒店','地標',[1.29468,103.85464],'Raffles Hotel Singapore','新加坡司令調酒的發源地。'],
-['國家美術館','展覽',[1.29026,103.85147],'National Gallery Singapore','舊最高法院改建，有冷氣。'],
-['福康寧公園','拍照',[1.29402,103.84601],'Fort Canning Park','樹洞階梯是熱門拍照點。'],
-['烏節路','逛街',[1.30395,103.83191],'ION Orchard','百貨公司一條街。'],
-['環球影城・聖淘沙','樂園',[1.2542,103.82267],'Universal Studios Singapore','要排一整天。'],
-['小印度','街區',[1.30619,103.85061],'Tekka Centre','印度料理和香料市場。'],
-['新加坡植物園','公園',[1.31463,103.81562],'Singapore Botanic Gardens','世界遺產，有胡姬花園。'],
-['新加坡動物園','樂園',[1.40371,103.79404],'Singapore Zoo','白天的動物園，在夜間動物園隔壁。'],
+['藝術科學博物館','展覽',[1.28614,103.85923],'ArtScience Museum','蓮花造型，有 teamLab 展。'],
+['螺旋橋','拍照',[1.28752,103.86062],'Helix Bridge','DNA 造型的步行橋，晚上有燈。'],
 ['濱海藝術中心','地標',[1.28964,103.85595],'Esplanade Theatres on the Bay','榴槤造型的屋頂。'],
+['浮爾頓酒店','地標',[1.2862,103.85307],'The Fullerton Hotel Singapore','舊郵政總局改建的白色大樓。'],
+['亞洲文明博物館','展覽',[1.28745,103.85149],'Asian Civilisations Museum','河邊的白色老建築，有冷氣。'],
+['國家美術館','展覽',[1.29026,103.85147],'National Gallery Singapore','舊最高法院改建，有冷氣。'],
+['馬里安曼興都廟','廟宇',[1.28268,103.84519],'Sri Mariamman Temple Singapore','牛車水裡的印度廟，門樓上滿是彩色神像。'],
+['牛車水大廈','美食',[1.28227,103.84315],'Chinatown Complex Food Centre','很大的小販中心，在地人吃的。'],
+['安祥山','街區',[1.28079,103.84644],'Ann Siang Hill','小山坡上的店屋街，有咖啡店和小酒吧。'],
+['天福宮','廟宇',[1.28142,103.84745],'Thian Hock Keng Temple','很老的福建廟，建築很漂亮。'],
+['福康寧公園','拍照',[1.29402,103.84601],'Fort Canning Park','樹洞階梯是熱門拍照點。'],
+['舊機場路小販中心','美食',[1.30827,103.88586],'Old Airport Road Food Centre','在地人很愛的小販中心。'],
 ['中峇魯','街區',[1.28479,103.83255],'Tiong Bahru Market','老組屋社區，咖啡店很多。'],
+['武吉士街','逛街',[1.29938,103.85579],'Bugis Street','賣紀念品和小吃的市集。'],
+['小印度','街區',[1.30619,103.85061],'Tekka Centre','印度料理和香料市場。'],
+['萊佛士酒店','地標',[1.29468,103.85464],'Raffles Hotel Singapore','新加坡司令調酒的發源地。'],
 ['讚美廣場','餐酒',[1.29521,103.85211],'CHIJMES','修道院改建的餐廳酒吧區。'],
-['藝術科學博物館','展覽',[1.28614,103.85923],'ArtScience Museum','蓮花造型，有 teamLab 展。']
+['新加坡動物園','樂園',[1.40371,103.79404],'Singapore Zoo','白天的動物園，在夜間動物園隔壁。'],
+['河川生態園','樂園',[1.40202,103.7916],'River Wonders Singapore','看大貓熊的地方，白天開放。'],
+['東海岸','海邊',[1.30695,103.93494],'East Coast Lagoon Food Village','海邊的小販中心，在往機場的路上。'],
+['烏節路','逛街',[1.30395,103.83191],'ION Orchard','百貨公司一條街。'],
+['新加坡植物園','公園',[1.31463,103.81562],'Singapore Botanic Gardens','世界遺產，有胡姬花園。'],
+['環球影城・聖淘沙','樂園',[1.2542,103.82267],'Universal Studios Singapore','要排一整天。']
 ];
+var NEAR={
+1:['浮爾頓酒店','亞洲文明博物館','國家美術館','濱海藝術中心','螺旋橋','藝術科學博物館','濱海灣金沙觀景台','摩天觀景輪'],
+2:['馬里安曼興都廟','牛車水大廈','安祥山','天福宮','福康寧公園','舊機場路小販中心'],
+3:['中峇魯','武吉士街','小印度','萊佛士酒店','讚美廣場','新加坡動物園','河川生態園'],
+4:['東海岸']
+};
 var MRT=[['Raffles Place 萊佛士坊',1.28348,103.85176],['Clarke Quay 克拉碼頭',1.28826,103.8466],['Chinatown 牛車水',1.28469,103.84414],['Maxwell 麥士威',1.28062,103.84388],['Telok Ayer 直落亞逸',1.28235,103.84827],['Downtown 市中心',1.27951,103.85279],['Bayfront 海灣舫',1.2826,103.85968],['Gardens by the Bay 濱海灣花園',1.27923,103.86795],['City Hall 政府大廈',1.29305,103.85262],['Esplanade 濱海中心',1.29344,103.85553],['Promenade 寶門廊',1.29311,103.86056],['Bugis 武吉士',1.29995,103.85628],['Lavender 勞明達',1.30736,103.86277],['Nicoll Highway 尼誥大道',1.29984,103.86387],['Stadium 體育場',1.30287,103.87535],['Kallang 加冷',1.31147,103.87134],['Aljunied 阿裕尼',1.31645,103.88291],['Mountbatten 蒙巴登',1.30639,103.88244],['Dhoby Ghaut 多美歌',1.2996,103.84555],['Somerset 索美塞',1.30033,103.83913],['Orchard 烏節',1.30313,103.83142],['Little India 小印度',1.30688,103.84917],['Bras Basah 百勝',1.29688,103.85089],['Fort Canning 福康寧',1.29249,103.84435],['Outram Park 歐南園',1.28069,103.83926],['Tanjong Pagar 丹戎巴葛',1.27661,103.84571],['Marina Bay 濱海灣',1.27547,103.85531],['Tiong Bahru 中峇魯',1.28613,103.82696],['Redhill 紅山',1.28964,103.81677],['Queenstown 女皇鎮',1.29462,103.80604],['HarbourFront 港灣',1.26536,103.82155],['Changi Airport 樟宜機場',1.35757,103.98853],['Springleaf 春葉',1.39817,103.81786],['Khatib 卡迪',1.41736,103.83302]];
 var AREAS=[['駁船碼頭・克拉碼頭',1.2928,103.8462],['牛車水',1.2790,103.8405],['濱海灣',1.2775,103.8600],['市政區',1.2922,103.8560],['甘榜格南・武吉士',1.3048,103.8600],['小印度',1.3085,103.8525],['烏節路',1.3050,103.8350],['加冷・體育城',1.3000,103.8800],['芽籠',1.3160,103.8810],['紅山・中峇魯',1.2835,103.8180],['聖淘沙',1.2500,103.8300],['萬禮・動物園區',1.4090,103.7900],['樟宜',1.3520,103.9800],['東海岸',1.3020,103.9300],['金融區',1.2772,103.8492],['市中心',1.2890,103.8300]];
 
@@ -509,6 +535,8 @@ DAYS.forEach(function(d){
 var home=L.marker(HOME,{icon:icon('<div class="pin home"><div class="c">'+IC.home+'</div><span class="l">旅館</span></div>'),zIndexOffset:900,title:'旅館'}).addTo(map);
 home.on('click',function(){toast('旅館：Cube Boutique Capsule @ Boat Quay');});
 function pe(m){var e=m.getElement();return e&&e.firstChild;}
+var poiBy={};pois.forEach(function(o){poiBy[o.p[0]]=o;});
+function dist(a,b){var r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.sqrt(x*x+y*y)*6371000;}
 
 /* ---------- sheet ---------- */
 var sheet=$('sheet'),stage=$('stage'),sh=$('sh'),sc=$('sc'),cur=0,sel=null,selPoi=null;
@@ -559,7 +587,7 @@ function pick(it,fromList){
 function pickPoi(o,fromList){
   clearSel();selPoi=o;
   if(pe(o.m))pe(o.m).classList.add('sel');
-  toast(o.p[0]+'：'+o.p[4]+'（這次沒排）');
+  toast(o.p[0]+'：'+o.p[4]);
   focusOn(o.p[2]);
 }
 function dirUrl(d){
@@ -575,7 +603,23 @@ function renderDay(d){
     h+='<li data-i="'+it.idx+'"'+(pinned?'':' class="txt"')+'><button type="button"><time>'+it[0]+'</time><span class="ic">'+IC[it[2]]+'</span><span class="nm">'+esc(it[1])+'</span>'+(it[3]?'<span class="tag '+it[4]+'">'+esc(it[3])+'</span>':'<span></span>')+'</button>'
       +'<div class="more">'+esc(it[5])+(it[7]?'<br><a href="'+gm(it[7])+'" target="_blank" rel="noopener">用 Google Maps 開啟 ↗</a>':'')+'</div></li>';
   });
-  sc.innerHTML=h+'</ol>';
+  h+='</ol>';
+  var names=NEAR[d.id]||[];
+  if(names.length){
+    var stops=[{n:'旅館',p:HOME}].concat(d.items.filter(function(it){return Array.isArray(it[6]);}).map(function(it){return {n:it[1].replace(/^(晚餐|宵夜)：/,''),p:it[6]};}));
+    h+='<h3 class="sec">順路可以去</h3><p class="note">這天會經過附近，有時間再去。地圖上是空心圓。</p><ul class="off near">';
+    names.forEach(function(nm){
+      var o=poiBy[nm];if(!o)return;
+      var best=null,bd=1e9;
+      stops.forEach(function(st){var m=dist(st.p,o.p[2]);if(m<bd){bd=m;best=st;}});
+      var far=bd<950?Math.round(bd/50)*50+' 公尺':(bd/1000).toFixed(1)+' 公里';
+      h+='<li><button type="button" data-p="'+o.i+'"><b>'+esc(o.p[0])+' <span class="tag" style="display:inline-block">'+esc(o.p[1])+'</span></b><span>'+esc(o.p[4])+'</span><em>離'+esc(best.n)+'直線約 '+far+'</em></button></li>';
+    });
+    h+='</ul>';
+  }
+  sc.innerHTML=h;
+  var nb2=sc.querySelectorAll('.near button');
+  for(var q=0;q<nb2.length;q++)nb2[q].addEventListener('click',function(){pickPoi(pois[+this.dataset.p],true);});
   var lis=sc.querySelectorAll('li');
   for(var i=0;i<lis.length;i++)(function(li){li.firstChild.addEventListener('click',function(){pick(d.items[+li.dataset.i],true);});})(lis[i]);
   sc.scrollTop=0;
@@ -584,7 +628,6 @@ function renderAll(){
   sheet.style.setProperty('--c','var(--home)');
   var show=new Date('2027-01-09T19:30:00+08:00'),now=new Date(),n=Math.floor((show-now)/86400000);
   var cd=now>show?'<span>已結束</span>':(n<1?'<b>今晚</b><span>開演</span>':'<b>'+n+'</b><span>天後開演</span>');
-  $('cd').innerHTML=cd;
   sh.innerHTML='<div class="t"><b>點一天，地圖只亮那天的點</b></div>';
   var h='<div class="days" style="margin-top:4px">';
   DAYS.forEach(function(d){h+='<button type="button" data-d="'+d.id+'" style="--c:var(--d'+d.id+')"><small>Day '+d.id+' · '+d.date+'</small><b>'+esc(d.title)+'</b><span>'+esc(d.hi)+'</span></button>';});
@@ -612,6 +655,8 @@ function setDay(d,keepView){
   var near=pts.filter(function(x){return x===HOME||x[2]!=='fly';});
   pts=(near.length>=4?near:pts).map(function(x){return x===HOME?HOME:x[6];});
   Object.keys(poly).forEach(function(k){poly[k].setStyle({opacity:d&&k==d?.75:0});});
+  var nn=(d&&NEAR[d])||[];
+  pois.forEach(function(o){var e=pe(o.m);if(!e)return;var on=nn.indexOf(o.p[0])>=0;e.classList.toggle('near',on);e.style.setProperty('--c',on?'var(--d'+d+')':'');});
   if(d){renderDay(DAYS[d-1]);if(sheetH()<snaps()[1]-20||sheetH()>snaps()[1]+20)snapTo(1);}
   else renderAll();
   setTimeout(function(){kick();snapTo(1);},20);
@@ -657,6 +702,8 @@ for(var k=0;k<boxes.length;k++)(function(b){
 
 /* start: today's day during the trip, otherwise the overview */
 var sg=new Date(Date.now()+8*3600000),today={'1/8':1,'1/9':2,'1/10':3,'1/11':4}[(sg.getUTCMonth()+1)+'/'+sg.getUTCDate()];
+(function(){var show=new Date('2027-01-09T19:30:00+08:00'),now=new Date(),n=Math.floor((show-now)/86400000);
+  $('cd').innerHTML=now>show?'<span>已結束</span>':(n<1?'<b>今晚</b><span>開演</span>':'<b>'+n+'</b><span>天後開演</span>');})();
 var hm=location.hash.match(/^#d([1-4])$/);
 setH(snaps()[1],false);
 if(/^#(flight|todo|tips)$/.test(location.hash))view(location.hash.slice(1));
