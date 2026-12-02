@@ -310,6 +310,24 @@ button:active{opacity:.85}
 .off.near li{background:var(--surface);border:1px dashed var(--line)}
 .off li button,.off.near li button{background:none;border:0;flex:1;min-height:0;padding:var(--s3) var(--s3) var(--s1)}
 .off a.gm{padding:var(--s1) var(--s3) var(--s3);font-size:13px;font-weight:700;min-height:36px;display:flex;align-items:center}
+
+/* ---- page scroll instead of a locked screen: nav and day tabs stick, the map sticks under them, the list scrolls ---- */
+html,body{height:auto;min-height:100%}
+body{display:block;overflow:visible}
+header{position:sticky;top:0;z-index:40}
+.view{min-height:0}
+.view.trip{display:block}
+.view.page{overflow:visible}
+#dtabs{position:sticky;top:var(--stick-tabs,48px);z-index:30;padding-top:var(--s2);padding-bottom:var(--s2)}
+.stage{position:static;border-top:0}
+#map{position:sticky!important;inset:auto;top:var(--stick-map,108px);height:44svh;min-height:240px;z-index:20;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#map .fab{position:absolute;z-index:1000}
+#map #toast{position:absolute;top:var(--s3);z-index:1100}
+.sheet{position:relative;inset:auto;height:auto!important;min-height:56svh;z-index:1;border-radius:0;box-shadow:none;transition:none;background:var(--surface)}
+.grab{touch-action:auto;cursor:default;min-height:0;padding:var(--s4) var(--s4) var(--s2)}
+.grab::before{display:none}
+.sc{overflow:visible;flex:none}
+.rows li,.near li,.days button{scroll-margin-top:60vh}
 </style>
 </head>
 <body>
@@ -350,9 +368,10 @@ button:active{opacity:.85}
     <button type="button" data-day="4" aria-pressed="false" style="--c:var(--d4)"><i></i>1/11 一</button>
   </div>
 <div class="stage" id="stage">
-  <div id="map"></div>
-  <button type="button" class="fab" id="locate" aria-label="顯示我的位置" title="我在哪"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
-  <div id="toast" hidden></div>
+  <div id="map">
+    <button type="button" class="fab" id="locate" aria-label="顯示我的位置" title="我在哪"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+    <div id="toast" hidden></div>
+  </div>
   <section class="sheet" id="sheet" aria-label="行程清單">
     <div class="grab" id="grab"><div class="sh" id="sh"></div></div>
     <div class="sc" id="sc"></div>
@@ -521,7 +540,17 @@ function gm(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeU
 function icon(html){return L.divIcon({className:'',html:html,iconSize:[0,0]});}
 
 /* ---------- map ---------- */
-var map=L.map('map',{zoomControl:false,minZoom:11,maxZoom:18,attributionControl:true}).setView([1.2885,103.853],14);
+// on phones one finger scrolls the page; two fingers move and zoom the map
+var touchy=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||L.Browser.mobile;
+var map=L.map('map',{zoomControl:false,minZoom:11,maxZoom:18,attributionControl:true,scrollWheelZoom:false,dragging:!touchy}).setView([1.2885,103.853],14);
+L.control.zoom({position:'bottomright'}).addTo(map);
+if(touchy){(function(){
+  var el=document.getElementById('map'),y0=null,told=0;
+  el.addEventListener('touchstart',function(e){y0=e.touches.length===1?e.touches[0].clientX:null;},{passive:true});
+  el.addEventListener('touchmove',function(e){
+    if(e.touches.length===1&&y0!==null&&Math.abs(e.touches[0].clientX-y0)>24&&Date.now()-told>6000){told=Date.now();toast('用兩指移動地圖');}
+  },{passive:true});
+})();}
 var based=false,gl=null;
 function hasGL(){try{var c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){return false;}}
 try{
@@ -570,22 +599,23 @@ function dist(a,b){var r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y
 
 /* ---------- sheet ---------- */
 var sheet=$('sheet'),stage=$('stage'),sh=$('sh'),sc=$('sc'),cur=0,sel=null,selPoi=null;
-function snaps(){var H=stage.clientHeight;return [Math.min(96,H*.3),Math.round(H*(cur?.5:.42)),H-6];}
-function setH(px,anim){sheet.classList.toggle('drag',!anim);sheet.style.height=px+'px';}
-function sheetH(){return sheet.getBoundingClientRect().height;}
-function snapTo(i){setH(snaps()[i],true);}
-(function(){
-  var g=$('grab'),y0=0,h0=0,moved=false,on=false;
-  g.addEventListener('pointerdown',function(e){if(e.target.closest('a'))return;on=true;moved=false;y0=e.clientY;h0=sheetH();g.setPointerCapture(e.pointerId);});
-  g.addEventListener('pointermove',function(e){if(!on)return;var dy=e.clientY-y0;if(Math.abs(dy)>4)moved=true;if(moved){var s=snaps();setH(Math.max(s[0],Math.min(s[2],h0-dy)),false);}});
-  function end(){
-    if(!on)return;on=false;var s=snaps(),h=sheetH(),b=0;
-    if(!moved){b=h<s[1]-20?1:(h<s[2]-20?2:0);}
-    else{for(var i=1;i<3;i++)if(Math.abs(s[i]-h)<Math.abs(s[b]-h))b=i;}
-    snapTo(b);
-  }
-  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
-})();
+function snaps(){return [0,0,0];}
+function setH(){}
+function sheetH(){return 0;}
+function snapTo(){}
+function navH(){return document.querySelector('header').getBoundingClientRect().height;}
+function measure(){
+  var r=document.documentElement.style,n=navH(),t=$('dtabs').getBoundingClientRect().height;
+  r.setProperty('--stick-tabs',n+'px');r.setProperty('--stick-map',(n+t)+'px');
+}
+function reveal(el){
+  var bottom=mapEl.getBoundingClientRect().bottom,b=el.getBoundingClientRect();
+  if(b.top<bottom+4||b.bottom>window.innerHeight-8)window.scrollBy({top:b.top-bottom-8,behavior:'smooth'});
+}
+function toList(){
+  var y=$('dtabs').getBoundingClientRect().top+window.scrollY-navH();
+  window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+}
 
 function fit(pts){
   map.invalidateSize();
@@ -610,7 +640,7 @@ function pick(it,fromList){
   sel=it;
   if(it.m){it.m.setZIndexOffset(2000);if(pe(it.m))pe(it.m).classList.add('sel');}
   var li=sc.querySelector('li[data-i="'+it.idx+'"]');
-  if(li){li.classList.add('on');var off=Math.abs(sheetH()-snaps()[1])>20;if(off)snapTo(1);if(off||!fromList)setTimeout(function(){li.scrollIntoView({block:'nearest',behavior:'smooth'});},260);}
+  if(li){li.classList.add('on');setTimeout(function(){reveal(li);},60);}
   var p=Array.isArray(it[6])?it[6]:(it[6]==='home'?HOME:null);
   if(p)focusOn(p);
 }
@@ -694,7 +724,7 @@ function setDay(d,keepView){
   pois.forEach(function(o){var e=pe(o.m);if(!e)return;var on=nn.indexOf(o.p[0])>=0;e.classList.toggle('near',on);e.style.setProperty('--c',on?'var(--d'+d+')':'');});
   if(d){renderDay(DAYS[d-1]);if(sheetH()<snaps()[1]-20||sheetH()>snaps()[1]+20)snapTo(1);}
   else renderAll();
-  setTimeout(function(){kick();snapTo(1);},20);
+  setTimeout(function(){measure();kick();if(booted)toList();},30);
   if(!keepView)setTimeout(function(){if(d)fit(pts);else{map.setView([1.2885,103.853],14);}},280);
 }
 
@@ -722,7 +752,8 @@ function view(v){
   views.forEach(function(x){$('v-'+x).hidden=x!==v;});
   var nb=document.querySelectorAll('#nav button');
   for(var i=0;i<nb.length;i++)nb[i].setAttribute('aria-pressed',nb[i].dataset.v===v?'true':'false');
-  if(v==='trip')setTimeout(kick,30);
+  window.scrollTo(0,0);
+  if(v==='trip')setTimeout(function(){measure();kick();},30);
 }
 var nb=document.querySelectorAll('#nav button');
 for(var j=0;j<nb.length;j++)nb[j].addEventListener('click',function(){view(this.dataset.v);});
@@ -740,10 +771,11 @@ var sg=new Date(Date.now()+8*3600000),today={'1/8':1,'1/9':2,'1/10':3,'1/11':4}[
 (function(){var show=new Date('2027-01-09T19:30:00+08:00'),now=new Date(),n=Math.floor((show-now)/86400000);
   $('cd').innerHTML=now>show?'<span>已結束</span>':(n<1?'<b>今晚</b><span>開演</span>':'<b>'+n+'</b><span>天後開演</span>');})();
 var hm=location.hash.match(/^#d([1-4])$/);
-setH(snaps()[1],false);
+measure();
 if(/^#(flight|todo|tips)$/.test(location.hash))view(location.hash.slice(1));
 setDay(hm?+hm[1]:(sg.getUTCFullYear()===2027&&today?today:0));
-window.addEventListener('resize',function(){snapTo(1);kick();});
+var booted=false;setTimeout(function(){booted=true;},400);
+window.addEventListener('resize',function(){measure();kick();});
 [60,400,1200,2500].forEach(function(t){setTimeout(kick,t);});
 })();
 </script>
