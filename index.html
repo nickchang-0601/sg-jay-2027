@@ -163,20 +163,55 @@ ul.check,ul.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction
 .notes span{color:var(--muted)}
 .foot{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
 @media (prefers-reduced-motion:reduce){.sheet,.pin,.pin .c{transition:none}}
+
+/* top nav + stacked trip view */
+header{padding:env(safe-area-inset-top,0px) max(8px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px))}
+.nav{display:grid;grid-template-columns:repeat(4,1fr)}
+.nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 4px 9px;font-size:15.5px;font-weight:700;color:var(--muted)}
+.nav button[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--sun)}
+.view{flex:1;min-height:0}
+.view.trip{display:flex;flex-direction:column}
+.view.page{overflow-y:auto;padding:4px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) max(16px,env(safe-area-inset-left,0px))}
+.view.page>div{max-width:640px;margin:0 auto}
+h2.pg{font-family:var(--display);font-size:20px;margin:18px 0 10px}
+.hero{flex:none;background:var(--surface);padding:10px max(14px,env(safe-area-inset-right,0px)) 2px max(14px,env(safe-area-inset-left,0px))}
+.hero .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.hero h1{font-family:var(--display);font-size:19px;margin:0;line-height:1.3}
+.hero .meta{font:500 12px var(--mono);color:var(--muted);white-space:nowrap}
+.hero .ticket{margin:8px 0 0;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hero .ticket b{display:block;font-family:var(--display);font-size:18px;line-height:1.3}
+.hero .ticket span{display:block;font-size:12.5px;line-height:1.4}
+.hero .ticket .cd{flex:none;text-align:center;font-size:12px;line-height:1.25}
+.hero .ticket .cd b{font-family:var(--mono);font-size:22px;display:inline}
+#dtabs{flex:none;margin:0;background:var(--surface);border-bottom:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
+.sh .t b{font-size:17px}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><h1>新加坡周杰倫演唱會之旅</h1><button type="button" id="openInfo">航班・待辦・須知</button></div>
-  <div class="tabs" role="group" aria-label="選擇日期">
+  <nav class="nav" id="nav" aria-label="主選單">
+    <button type="button" data-v="trip" aria-pressed="true">行程</button>
+    <button type="button" data-v="flight" aria-pressed="false">航班</button>
+    <button type="button" data-v="todo" aria-pressed="false">待辦</button>
+    <button type="button" data-v="tips" aria-pressed="false">須知</button>
+  </nav>
+</header>
+
+<main class="view trip" id="v-trip">
+  <section class="hero">
+    <div class="hd"><h1>四天三夜總覽</h1><p class="meta">2027.01.08 – 01.11 · 8 人</p></div>
+    <div class="ticket">
+      <div><p class="k">重頭戲 · 01.09 SAT 19:30</p><b>周杰倫演唱會</b><span>嘉年華 II「晴天」· 新加坡國家體育場</span></div>
+      <div class="cd" id="cd"></div>
+    </div>
+  </section>
+  <div class="tabs" id="dtabs" role="group" aria-label="選擇日期">
     <button type="button" data-day="0" aria-pressed="true" style="--c:var(--home)">總覽</button>
     <button type="button" data-day="1" aria-pressed="false" style="--c:var(--d1)"><i></i>1/8 五</button>
     <button type="button" data-day="2" aria-pressed="false" style="--c:var(--d2)"><i></i>1/9 演唱會</button>
     <button type="button" data-day="3" aria-pressed="false" style="--c:var(--d3)"><i></i>1/10 日</button>
     <button type="button" data-day="4" aria-pressed="false" style="--c:var(--d4)"><i></i>1/11 一</button>
   </div>
-</header>
-
 <div class="stage" id="stage">
   <div id="map"></div>
   <button type="button" class="fab" id="locate" aria-label="顯示我的位置" title="我在哪">◎</button>
@@ -186,19 +221,10 @@ ul.check,ul.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction
     <div class="sc" id="sc"></div>
   </section>
 </div>
+</main>
 
-<div id="info" hidden>
-  <div class="ih">
-    <div class="top"><h1>旅行資訊</h1><button type="button" id="closeInfo">回地圖</button></div>
-    <div class="tabs" role="group" aria-label="資訊分類" id="itabs">
-      <button type="button" data-p="p1" aria-pressed="true" style="--c:var(--home)">航班與住宿</button>
-      <button type="button" data-p="p2" aria-pressed="false" style="--c:var(--home)">出發前待辦</button>
-      <button type="button" data-p="p3" aria-pressed="false" style="--c:var(--home)">必吃清單</button>
-      <button type="button" data-p="p4" aria-pressed="false" style="--c:var(--home)">行前須知</button>
-    </div>
-  </div>
-  <div class="ib">
-    <div id="p1">
+<main class="view page" id="v-flight" hidden><div>
+  <h2 class="pg">航班與住宿</h2>
       <div class="card"><h4>去程 1/8（五）· 華航 CI 753</h4>
         <div class="fl"><div><b>08:20</b><small>桃園 TPE</small></div><div class="ar">4h45m →</div><div><b>13:05</b><small>樟宜 SIN</small></div></div></div>
       <div class="card"><h4>回程 1/11（一）· 華航 CI 754</h4>
@@ -208,33 +234,23 @@ ul.check,ul.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction
         <small style="margin-top:4px">70–72 Boat Quay，2–3 樓。入住 15:00、退房 12:00，不收現金。走路到魚尾獅約 10 分鐘、克拉碼頭約 5 分鐘。</small>
         <p style="margin-top:6px;font-size:14px"><a href="https://maps.app.goo.gl/unvVG1Ve2x6yJ7Ui9" target="_blank" rel="noopener">開地圖 ↗</a></p></div>
       <p class="foot">機票各自訂，建議大家都訂這兩班，一起出發一起回來。</p>
-    </div>
-    <div id="p2" hidden>
+    </div></main>
+
+<main class="view page" id="v-todo" hidden><div>
+  <h2 class="pg">出發前待辦</h2>
       <p class="note">打勾只會記在你自己的手機上。</p>
       <ul class="check">
-        <li><label><input type="checkbox" id="c-flight"><div><b>訂機票：去程 CI 753、回程 CI 754</b><span><span class="who">各自訂</span></span></div></label></li>
         <li><label><input type="checkbox" id="c-ticket"><div><b>確認演唱會門票在手機裡</b><span><span class="who">每個人</span> · 出發前把票存好，截圖備份</span></div></label></li>
-        <li><label><input type="checkbox" id="c-hotel"><div><b>訂旅館三晚（1/8–1/11）</b><span><span class="who">Nick</span></span></div></label></li>
         <li><label><input type="checkbox" id="c-safari"><div><b>買夜間動物園門票，1/10 的 19:15 場</b><span><span class="who">待認領</span> · 只能線上買，成人約 S$56，8 個人要買同一個時段</span></div></label></li>
         <li><label><input type="checkbox" id="c-kek"><div><b>訂瓊榮記 1/10 中午 12:00，8 位</b><span><span class="who">待認領</span></span></div></label></li>
         <li><label><input type="checkbox" id="c-sgac"><div><b>填新加坡電子入境卡 SG Arrival Card</b><span><span class="who">每個人</span> · 抵達前三天內上網填，免費</span></div></label></li>
         <li><label><input type="checkbox" id="c-sim"><div><b>買網卡或 eSIM、下載 Grab</b><span><span class="who">每個人</span> · Grab 先綁好信用卡</span></div></label></li>
         <li><label><input type="checkbox" id="c-pass"><div><b>檢查護照效期滿六個月</b><span><span class="who">每個人</span></span></div></label></li>
       </ul>
-    </div>
-    <div id="p3" hidden>
-      <div class="eat">
-        <div class="card"><i>DAY 1</i><b>肉骨茶</b><span>松發。胡椒湯頭配油條。</span></div>
-        <div class="card"><i>DAY 1</i><b>沙嗲</b><span>老巴剎沙嗲街。雞、羊、蝦都點。</span></div>
-        <div class="card"><i>DAY 2</i><b>咖椰吐司套餐</b><span>亞坤創始店。配半熟蛋和 Kopi。</span></div>
-        <div class="card"><i>DAY 2</i><b>海南雞飯</b><span>麥士威的天天海南雞飯。</span></div>
-        <div class="card"><i>DAY 2</i><b>田雞粥、牛肉河粉</b><span>芽籠九巷的宵夜。</span></div>
-        <div class="card"><i>DAY 3</i><b>煮炒與螃蟹</b><span>瓊榮記。月光河粉、咖啡排骨。</span></div>
-        <div class="card"><i>隨時</i><b>叻沙、炒粿條、福建蝦麵</b><span>任何小販中心看到就點。</span></div>
-        <div class="card"><i>隨時</i><b>Kopi、Teh、美祿恐龍</b><span>很甜，可以說 siew dai 少糖。</span></div>
-      </div>
-    </div>
-    <div id="p4" hidden>
+    </div></main>
+
+<main class="view page" id="v-tips" hidden><div>
+  <h2 class="pg">行前須知</h2>
       <ul class="notes">
         <li><b>天氣</b><span>一月是雨季，24–30°C，午後常下大雨。帶折疊傘、薄外套，室內冷氣很強。</span></li>
         <li><b>交通</b><span>地鐵和公車直接刷信用卡或手機感應，不用買卡。8 個人搭 Grab 分兩台，常常比地鐵快。</span></li>
@@ -245,10 +261,19 @@ ul.check,ul.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction
         <li><b>規定</b><span>電子菸全面違法，不要帶。口香糖不能帶進去。地鐵上不能吃東西喝水。</span></li>
         <li><b>時差</b><span>跟台灣一樣，沒有時差。</span></li>
       </ul>
-      <p class="foot">營業時間和票價是 2026 年 11 月查的，出發前再確認一次。</p>
-    </div>
-  </div>
-</div>
+      <h2 class="pg">必吃清單</h2>
+      <div class="eat">
+        <div class="card"><i>DAY 1</i><b>肉骨茶</b><span>松發。胡椒湯頭配油條。</span></div>
+        <div class="card"><i>DAY 1</i><b>沙嗲</b><span>老巴剎沙嗲街。雞、羊、蝦都點。</span></div>
+        <div class="card"><i>DAY 2</i><b>咖椰吐司套餐</b><span>亞坤創始店。配半熟蛋和 Kopi。</span></div>
+        <div class="card"><i>DAY 2</i><b>海南雞飯</b><span>麥士威的天天海南雞飯。</span></div>
+        <div class="card"><i>DAY 2</i><b>田雞粥、牛肉河粉</b><span>芽籠九巷的宵夜。</span></div>
+        <div class="card"><i>DAY 3</i><b>煮炒與螃蟹</b><span>瓊榮記。月光河粉、咖啡排骨。</span></div>
+        <div class="card"><i>隨時</i><b>叻沙、炒粿條、福建蝦麵</b><span>任何小販中心看到就點。</span></div>
+        <div class="card"><i>隨時</i><b>Kopi、Teh、美祿恐龍</b><span>很甜，可以說 siew dai 少糖。</span></div>
+      </div>
+    <p class="foot">營業時間和票價是 2026 年 11 月查的，出發前再確認一次。</p>
+    </div></main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -366,7 +391,7 @@ function pe(m){var e=m.getElement();return e&&e.firstChild;}
 
 /* ---------- sheet ---------- */
 var sheet=$('sheet'),stage=$('stage'),sh=$('sh'),sc=$('sc'),cur=0,sel=null,selPoi=null;
-function snaps(){var H=stage.clientHeight;return [Math.min(118,H*.3),Math.round(H*.52),H-10];}
+function snaps(){var H=stage.clientHeight;return [Math.min(96,H*.3),Math.round(H*.48),H-6];}
 function setH(px,anim){sheet.classList.toggle('drag',!anim);sheet.style.height=px+'px';}
 function sheetH(){return sheet.getBoundingClientRect().height;}
 function snapTo(i){setH(snaps()[i],true);}
@@ -437,10 +462,10 @@ function renderDay(d){
 function renderAll(){
   sheet.style.setProperty('--c','var(--home)');
   var show=new Date('2027-01-09T19:30:00+08:00'),now=new Date(),n=Math.floor((show-now)/86400000);
-  var cd=now>show?'演唱會結束了':(n<1?'<b>就是今晚</b>':'還有 <b>'+n+'</b> 天');
-  sh.innerHTML='<div class="t"><small>2027.01.08 – 01.11 · 8 人</small><b>四天三夜總覽</b></div>';
-  var h='<div class="ticket"><p class="k">重頭戲 · 01.09 SAT 19:30</p><h2>周杰倫演唱會</h2><div class="r"><span>嘉年華 II「晴天」· 新加坡國家體育場</span><span>'+cd+'</span></div></div>'
-   +'<h3 class="sec">點一天，地圖只亮那天的點</h3><div class="days">';
+  var cd=now>show?'已結束':(n<1?'<b>今晚</b>':'還有<br><b>'+n+'</b> 天');
+  $('cd').innerHTML=cd;
+  sh.innerHTML='<div class="t"><b>點一天，地圖只亮那天的點</b></div>';
+  var h='<div class="days" style="margin-top:4px">';
   DAYS.forEach(function(d){h+='<button type="button" data-d="'+d.id+'" style="--c:var(--d'+d.id+')"><small>Day '+d.id+' · '+d.date+'</small><b>'+esc(d.title)+'</b><span>'+esc(d.hi)+'</span></button>';});
   h+='</div><h3 class="sec">這次沒排到的景點</h3><ul class="off">';
   POIS.forEach(function(p,i){h+='<li><button type="button" data-p="'+i+'"><b>'+esc(p[0])+' <span class="tag" style="display:inline-block">'+esc(p[1])+'</span></b><span>'+esc(p[4])+'</span></button></li>';});
@@ -452,7 +477,7 @@ function renderAll(){
 }
 function setDay(d,keepView){
   clearSel();cur=d;
-  var tabs=document.querySelectorAll('header .tabs button');
+  var tabs=document.querySelectorAll('#dtabs button');
   for(var i=0;i<tabs.length;i++){var onT=tabs[i].dataset.day==d;tabs[i].setAttribute('aria-pressed',onT?'true':'false');if(onT&&tabs[i].scrollIntoView)tabs[i].scrollIntoView({inline:'nearest',block:'nearest'});}
   var pts=[HOME];
   pins.forEach(function(it){
@@ -484,19 +509,20 @@ $('locate').addEventListener('click',function(){
     $('toast').hidden=true;
   },function(){toast('拿不到位置，請允許瀏覽器使用定位');},{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
 });
-var tb=document.querySelectorAll('header .tabs button');
+var tb=document.querySelectorAll('#dtabs button');
 for(var i=0;i<tb.length;i++)tb[i].addEventListener('click',function(){setDay(+this.dataset.day);});
 map.on('click',function(){clearSel();});
 
-var info=$('info');
-function page(id){
-  var b=document.querySelectorAll('#itabs button');
-  for(var i=0;i<b.length;i++){var on=b[i].dataset.p==id;b[i].setAttribute('aria-pressed',on?'true':'false');$(b[i].dataset.p).hidden=!on;}
+var views=['trip','flight','todo','tips'];
+function view(v){
+  if(views.indexOf(v)<0)v='trip';
+  views.forEach(function(x){$('v-'+x).hidden=x!==v;});
+  var nb=document.querySelectorAll('#nav button');
+  for(var i=0;i<nb.length;i++)nb[i].setAttribute('aria-pressed',nb[i].dataset.v===v?'true':'false');
+  if(v==='trip')setTimeout(kick,30);
 }
-$('openInfo').addEventListener('click',function(){info.hidden=false;});
-$('closeInfo').addEventListener('click',function(){info.hidden=true;});
-var ib=document.querySelectorAll('#itabs button');
-for(var j=0;j<ib.length;j++)ib[j].addEventListener('click',function(){page(this.dataset.p);});
+var nb=document.querySelectorAll('#nav button');
+for(var j=0;j<nb.length;j++)nb[j].addEventListener('click',function(){view(this.dataset.v);});
 
 var KEY='sg-jay-trip-todo',saved={};
 try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
@@ -510,7 +536,7 @@ for(var k=0;k<boxes.length;k++)(function(b){
 var sg=new Date(Date.now()+8*3600000),today={'1/8':1,'1/9':2,'1/10':3,'1/11':4}[(sg.getUTCMonth()+1)+'/'+sg.getUTCDate()];
 var hm=location.hash.match(/^#d([1-4])$/);
 setH(snaps()[1],false);
-if(location.hash==='#info')info.hidden=false;
+if(/^#(flight|todo|tips)$/.test(location.hash))view(location.hash.slice(1));
 setDay(hm?+hm[1]:(sg.getUTCFullYear()===2027&&today?today:0));
 window.addEventListener('resize',function(){snapTo(1);kick();});
 [60,400,1200,2500].forEach(function(t){setTimeout(kick,t);});
