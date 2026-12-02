@@ -328,6 +328,15 @@ header{position:sticky;top:0;z-index:40}
 .grab::before{display:none}
 .sc{overflow:visible;flex:none}
 .rows li,.near li,.days button{scroll-margin-top:60vh}
+
+/* list can be pulled up over the map and back */
+:root{--map-h:max(44svh,240px)}
+#v-trip.full{--map-h:0px}
+#map{height:var(--map-h);transition:height .22s ease}
+#v-trip.full #map{min-height:0;border-width:0}
+.grab{position:sticky;top:calc(var(--stick-map,108px) + var(--map-h));z-index:15;background:var(--surface);touch-action:none;cursor:grab;padding:var(--s2) var(--s4) var(--s3);border-bottom:1px solid var(--line);transition:top .22s ease}
+.grab::before{display:block;margin:0 auto var(--s3)}
+@media (prefers-reduced-motion:reduce){#map,.grab{transition:none}}
 </style>
 </head>
 <body>
@@ -373,7 +382,7 @@ header{position:sticky;top:0;z-index:40}
     <div id="toast" hidden></div>
   </div>
   <section class="sheet" id="sheet" aria-label="行程清單">
-    <div class="grab" id="grab"><div class="sh" id="sh"></div></div>
+    <div class="grab" id="grab" role="button" tabindex="0" aria-expanded="false" aria-label="往上拉看完整行程，往下拉回到地圖"><div class="sh" id="sh"></div></div>
     <div class="sc" id="sc"></div>
   </section>
 </div>
@@ -608,8 +617,26 @@ function measure(){
   var r=document.documentElement.style,n=navH(),t=$('dtabs').getBoundingClientRect().height;
   r.setProperty('--stick-tabs',n+'px');r.setProperty('--stick-map',(n+t)+'px');
 }
+var trip=$('v-trip');
+function isFull(){return trip.classList.contains('full');}
+function setFull(v){
+  if(isFull()===!!v)return;
+  trip.classList.toggle('full',!!v);
+  $('grab').setAttribute('aria-expanded',v?'true':'false');
+  setTimeout(kick,260);
+}
+(function(){
+  var g=$('grab'),y0=null;
+  g.addEventListener('pointerdown',function(e){if(e.target.closest('a'))return;y0=e.clientY;try{g.setPointerCapture(e.pointerId);}catch(x){}});
+  g.addEventListener('pointerup',function(e){
+    if(y0===null)return;var dy=e.clientY-y0;y0=null;
+    if(Math.abs(dy)<8)setFull(!isFull());else if(dy<-20)setFull(true);else if(dy>20)setFull(false);
+  });
+  g.addEventListener('pointercancel',function(){y0=null;});
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setFull(!isFull());}});
+})();
 function reveal(el){
-  var bottom=mapEl.getBoundingClientRect().bottom,b=el.getBoundingClientRect();
+  var bottom=$('grab').getBoundingClientRect().bottom,b=el.getBoundingClientRect();
   if(b.top<bottom+4||b.bottom>window.innerHeight-8)window.scrollBy({top:b.top-bottom-8,behavior:'smooth'});
 }
 function toList(){
@@ -640,16 +667,16 @@ function pick(it,fromList){
   sel=it;
   if(it.m){it.m.setZIndexOffset(2000);if(pe(it.m))pe(it.m).classList.add('sel');}
   var li=sc.querySelector('li[data-i="'+it.idx+'"]');
-  if(li){li.classList.add('on');setTimeout(function(){reveal(li);},60);}
+  if(li){li.classList.add('on');setTimeout(function(){reveal(li);},isFull()?340:60);}
   var p=Array.isArray(it[6])?it[6]:(it[6]==='home'?HOME:null);
-  if(p)focusOn(p);
+  if(p){if(isFull()){setFull(false);setTimeout(function(){focusOn(p);},300);}else focusOn(p);}
 }
 function pickPoi(o,fromList){
   clearSel();selPoi=o;
   if(sheetH()>snaps()[1]+20)snapTo(1);
   if(pe(o.m))pe(o.m).classList.add('sel');
   toast(o.p[0]+'：'+o.p[4]);
-  focusOn(o.p[2]);
+  if(isFull()){setFull(false);setTimeout(function(){focusOn(o.p[2]);},300);}else focusOn(o.p[2]);
 }
 function dirUrl(d){
   var pts=[];
@@ -707,6 +734,7 @@ function renderAll(){
 function setDay(d,keepView){
   clearSel();cur=d;
   $('v-trip').classList.toggle('has-day',!!d);
+  if(booted)setFull(false);
   var tabs=document.querySelectorAll('#dtabs button');
   for(var i=0;i<tabs.length;i++){var onT=tabs[i].dataset.day==d;tabs[i].setAttribute('aria-pressed',onT?'true':'false');if(onT&&tabs[i].scrollIntoView)tabs[i].scrollIntoView({inline:'nearest',block:'nearest'});}
   var pts=[HOME];
