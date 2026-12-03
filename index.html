@@ -337,6 +337,48 @@ header{position:sticky;top:0;z-index:40}
 .grab{position:sticky;top:calc(var(--stick-map,108px) + var(--map-h));z-index:15;background:var(--surface);touch-action:none;cursor:grab;padding:var(--s2) var(--s4) var(--s3);border-bottom:1px solid var(--line);transition:top .22s ease}
 .grab::before{display:block;margin:0 auto var(--s3)}
 @media (prefers-reduced-motion:reduce){#map,.grab{transition:none}}
+
+/* five tabs + vote page */
+.nav{grid-template-columns:repeat(5,1fr)}
+.nav button{font-size:15px;white-space:nowrap}
+.lead{color:var(--muted);font-size:16px;line-height:1.6;margin:0 0 var(--s4)}
+.lead.small{font-size:14px;margin-top:var(--s3)}
+.parks{list-style:none;margin:0 0 var(--s2);padding:0;counter-reset:pk;display:flex;flex-direction:column;gap:var(--s2)}
+.parks li{counter-increment:pk;display:grid;grid-template-columns:28px 1fr;column-gap:var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3) var(--s4)}
+.parks li::before{content:counter(pk);grid-row:1/3;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--primary);font:500 14px/28px var(--mono);text-align:center;align-self:center}
+.parks b{font-size:16px;line-height:1.4}
+.parks span{color:var(--muted);font-size:14px;line-height:1.5}
+.vote h3.grp{font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.04em;margin:var(--s5) 0 var(--s2)}
+.opt{display:grid;grid-template-columns:24px 1fr;gap:var(--s3);align-items:start;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);padding:var(--s4);margin-bottom:var(--s2);cursor:pointer;min-height:56px}
+.opt.on{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 14%,transparent)}
+.opt input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--primary)}
+.opt b{display:block;font-size:16px;line-height:1.4}
+.opt span{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:2px}
+.opt em{display:inline-block;font-style:normal;font:500 14px var(--mono);color:var(--accent-fg);background:var(--accent-soft);border-radius:var(--r-pill);padding:2px 10px;margin-top:var(--s2)}
+.opt select,#v-name{display:block;width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-sm);min-height:44px;padding:0 var(--s3);margin-top:var(--s2)}
+.who2{display:block;font-size:14px;font-weight:700;margin-top:var(--s5)}
+.ballot{margin-top:var(--s4);background:var(--soft);border:1px dashed var(--line);border-radius:var(--r-md);padding:var(--s4);font-size:16px;line-height:1.5;color:var(--muted);user-select:all;-webkit-user-select:all}
+.ballot.on{color:var(--fg);font-weight:700;border-style:solid}
+.cta{display:block;width:100%;margin-top:var(--s3);min-height:48px;border:0;border-radius:var(--r-md);background:var(--primary);color:#fff;font-size:16px;font-weight:700}
+.cta:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+
+.parks li{display:block;padding:var(--s4)}
+.parks li::before{display:none}
+.parks .ph{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);flex-wrap:wrap}
+.parks .ph b{font-size:18px}
+.parks .ph em{font-style:normal;font:500 13px var(--mono);color:var(--accent-fg);background:var(--accent-soft);border-radius:var(--r-pill);padding:2px 10px;white-space:nowrap}
+.parks span{display:block;font-size:15px;line-height:1.65;margin-top:var(--s2)}
+.opt em{margin-top:var(--s2)}
+.opt .fx{margin-top:var(--s3);padding-top:var(--s3);border-top:1px dashed var(--line);font-size:14px;line-height:1.6;color:var(--fg)}
+.opt .fx i{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.tally ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2)}
+.tally li{position:relative;display:flex;justify-content:space-between;gap:var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s3) var(--s4);font-size:15px;overflow:hidden}
+.tally li span,.tally li b{position:relative;z-index:1}
+.tally li i{position:absolute;left:0;top:0;bottom:0;background:var(--soft)}
+
+.who2.q{font-weight:500;font-size:16px;line-height:1.6;margin-top:0}
+#v-wish{display:block;width:100%;font:inherit;font-size:16px;line-height:1.6;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-sm);padding:var(--s3);margin-top:var(--s2);resize:vertical;min-height:112px}
+#v-wish:disabled{background:var(--soft);color:var(--muted)}
 </style>
 </head>
 <body>
@@ -346,6 +388,7 @@ header{position:sticky;top:0;z-index:40}
     <button type="button" data-v="flight" aria-pressed="false">航班</button>
     <button type="button" data-v="todo" aria-pressed="false">待辦</button>
     <button type="button" data-v="tips" aria-pressed="false">須知</button>
+    <button type="button" data-v="vote" aria-pressed="false">行程投票</button>
   </nav>
 </header>
 
@@ -440,10 +483,82 @@ header{position:sticky;top:0;z-index:40}
     <p class="foot">營業時間和票價是 2026 年 11 月查的，出發前再確認一次。</p>
     </div></main>
 
+<main class="view page" id="v-vote" hidden><div>
+  <h2 class="pg">Day 3 要不要去萬態野生動物世界？</h2>
+  <p class="lead">萬態野生動物世界（Mandai Wildlife Reserve）在新加坡北邊，從市區搭車約 40 分鐘。裡面有五個園區。</p>
+
+  <ol class="parks">
+    <li><div class="ph"><b>夜間動物園</b><em>門票 TWD 1,316／人</em></div>
+      <span>全世界第一座夜間動物園，晚上 19:15 才開。先搭遊園車繞一圈，約 40 分鐘，沿路看獅子、大象、馬來貘；再下車走步道，近距離看豹、漁貓這些夜行動物。還有一場夜行動物表演。</span></li>
+    <li><div class="ph"><b>新加坡動物園</b><em>門票約 TWD 1,120／人</em></div>
+      <span>白天的開放式動物園，用壕溝和水道取代籠子。招牌是在樹上自由活動的紅毛猩猩，還有可以走進去的雨林溫室，狐猴、蝴蝶就在身邊。有海獅表演，走累了可以搭遊園車。</span></li>
+    <li><div class="ph"><b>河川生態園</b><em>門票約 TWD 1,030／人</em></div>
+      <span>以亞馬遜河、湄公河、長江等世界大河為主題的室內外水族館。有大貓熊館，還有一整面的大水槽看海牛在水裡游。可以加購搭船遊亞馬遜河的行程，沿岸看美洲豹和水豚。</span></li>
+    <li><div class="ph"><b>飛禽公園</b><em>門票約 TWD 1,120／人</em></div>
+      <span>2023 年新開的鳥園，號稱亞洲最大。特色是好幾座可以走進去的大鳥籠，鳥在頭頂飛，可以拿杯子餵吸蜜鸚鵡。另外有企鵝館、紅鶴，以及猛禽和鸚鵡的飛行表演。</span></li>
+    <li><div class="ph"><b>雨林探險園</b><em>門票約 TWD 1,250／人</em></div>
+      <span>最新的園區，主打「邊玩邊看動物」。分西區（亞洲雨林）和東區（非洲與馬達加斯加，2026 年 5 月才開，看得到㺢㹢狓、侏儒河馬、狐猴）。設施有高台跳躍、攀岩、彈跳網、洞穴爬行、樹頂吊橋、峽谷鞦韆和滑索，部分要另外預約或加價。要穿包鞋。</span></li>
+  </ol>
+  <p class="lead small">價格說明：夜間動物園和兩園套票是訂票網站上的台幣價。其他園區是官網成人票的新幣價，用 1 新幣約 22.8 台幣換算，實際以訂票當下為準。</p>
+
+  <h2 class="pg">投票</h2>
+  <p class="lead">Day 3 現在排的是晚上去「夜間動物園」。可以想成台北動物園夜間開放的加強版，但它就是一座夜間動物園。要不要去、要不要多去一個園區，請大家選一個。</p>
+
+  <form id="vote-form" class="vote" autocomplete="off">
+    <h3 class="grp">選項 1　只去一個園區</h3>
+    <label class="opt"><input type="radio" name="v" id="v-a" value="a"><div><b>維持只去夜間動物園</b><em>每人 TWD 1,316</em>
+      <p class="fx"><i>對行程的影響</i>行程不變。白天照舊去甘榜格南，晚上去夜間動物園。</p></div></label>
+    <label class="opt"><input type="radio" name="v" id="v-b" value="b"><div><b>想去別的園區，改成白天去</b>
+      <select id="sel-b" aria-label="想去哪個園區">
+        <option value="新加坡動物園" data-p="約 TWD 1,120">新加坡動物園（約 TWD 1,120）</option>
+        <option value="河川生態園" data-p="約 TWD 1,030">河川生態園（約 TWD 1,030）</option>
+        <option value="飛禽公園" data-p="約 TWD 1,120">飛禽公園（約 TWD 1,120）</option>
+        <option value="雨林探險園" data-p="約 TWD 1,250">雨林探險園（約 TWD 1,250）</option>
+      </select>
+      <p class="fx"><i>對行程的影響</i>1/10 白天改去園區，下午的甘榜格南（哈芝巷、蘇丹回教堂、咖啡甜點）要拿掉。不去夜間動物園，晚上空出來另外安排。</p></div></label>
+
+    <h3 class="grp">選項 2　買套票去兩個園區</h3>
+    <label class="opt"><input type="radio" name="v" id="v-c" value="c"><div><b>夜間動物園＋白天再去一個</b><em>每人 TWD 2,059</em>
+      <select id="sel-c" aria-label="白天想去哪個園區">
+        <option value="新加坡動物園">夜間動物園＋新加坡動物園（TWD 2,059）</option>
+        <option value="河川生態園">夜間動物園＋河川生態園（TWD 2,059）</option>
+        <option value="飛禽公園">夜間動物園＋飛禽公園（TWD 2,059）</option>
+        <option value="雨林探險園">夜間動物園＋雨林探險園（TWD 2,059）</option>
+      </select>
+      <p class="fx"><i>對行程的影響</i>1/10 吃完午餐就過去，從下午到晚上幾乎都待在園區。要犧牲下午的甘榜格南（哈芝巷、蘇丹回教堂、咖啡甜點）。套票限同一天用完。</p></div></label>
+
+    <h3 class="grp">選項 3　都不去</h3>
+    <label class="opt"><input type="radio" name="v" id="v-d" value="d"><div><b>都不想去</b>
+      <p class="fx"><i>對行程的影響</i>1/10 晚上空出來，不用搭 40 分鐘的車到北邊，再另外安排市區的行程。</p></div></label>
+
+    <div id="wish-box">
+      <h3 class="grp">想許願或調整的行程</h3>
+      <label class="who2 q" for="v-wish">看完行程後，有沒有想加進來的地方，或想調整的安排？歡迎留言告訴我。</label>
+      <textarea id="v-wish" maxlength="500" rows="4" placeholder="不一定要填。例如：想去環球影城、想多留時間逛街、某一天想睡晚一點"></textarea>
+      <p class="lead small" id="wish-note">留言只有 Nick 看得到，不會顯示在這一頁。</p>
+    </div>
+
+    <label class="who2" for="v-name">你的名字</label>
+    <input type="text" id="v-name" maxlength="12" placeholder="例如：小明">
+
+    <div class="ballot" id="ballot" aria-live="polite">還沒選</div>
+    <button type="button" class="cta" id="v-send" disabled>送出投票</button>
+    <p class="lead small" id="v-hint"></p>
+
+    <div class="tally" id="tally" hidden>
+      <h3 class="grp">目前票數</h3>
+      <ul id="tally-list"></ul>
+      <p class="lead small" id="tally-who"></p>
+    </div>
+  </form>
+</div></main>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
 <script>
+// 投票後端：Apps Script 部署後的網頁應用程式網址。留空時改用「複製文字貼到群組」。
+var CONFIG={voteApi:'https://script.google.com/macros/s/AKfycbymkUT09slR8p2dxhL_BOeja7Ic5NT45C8WNVGG2Tc8PLQ3Ldqbd5qY3Jwzt0YLK_T2CA/exec'};
 (function(){
 var HOME=[1.28795,103.8493], HOMEQ='Cube Social Boutique Capsule Hotel Boat Quay';
 var IC={eat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v6a2 2 0 0 0 4 0V3M7 3v18M17 3c-2 2-3 5-3 9h3m0-9v18"/></svg>',see:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>',rest:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>',show:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>',fly:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l7 3 3 7zM10 14l5-5"/></svg>',bar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14l-7 8zM12 12v8M8 20h8"/></svg>',home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V7M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5M7 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>',go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4M4 16h16M6 16v2M18 16v2M4 12h16"/></svg>'};
@@ -774,7 +889,7 @@ var tb=document.querySelectorAll('#dtabs button');
 for(var i=0;i<tb.length;i++)tb[i].addEventListener('click',function(){setDay(+this.dataset.day);});
 map.on('click',function(){clearSel();});
 
-var views=['trip','flight','todo','tips'];
+var views=['trip','flight','todo','tips','vote'];
 function view(v){
   if(views.indexOf(v)<0)v='trip';
   views.forEach(function(x){$('v-'+x).hidden=x!==v;});
@@ -794,13 +909,93 @@ for(var k=0;k<boxes.length;k++)(function(b){
   b.addEventListener('change',function(){saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}});
 })(boxes[k]);
 
+/* ---------- vote ----------
+   With CONFIG.voteApi set, the choice is posted to a Google Sheet (one vote per device, re-sending replaces it).
+   Without it, the page falls back to "copy this line and paste it in the group chat". */
+(function(){
+  var f=$('vote-form');if(!f)return;
+  var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var api=(local&&new URLSearchParams(location.search).get('api'))||CONFIG.voteApi||'';
+  var VK='sg-jay-trip-vote',st={};
+  try{st=JSON.parse(localStorage.getItem(VK)||'{}')||{};}catch(e){}
+  if(!st.id)st.id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+  var nameEl=$('v-name'),selB=$('sel-b'),selC=$('sel-c'),out=$('ballot'),btn=$('v-send'),hint=$('v-hint'),wishEl=$('v-wish'),canWish=!api;
+  var LABEL={a:'只去夜間動物園',b:'換成白天去別的園區',c:'套票：夜間動物園＋白天一個',d:'都不去'};
+  if(st.name)nameEl.value=st.name;if(st.b)selB.value=st.b;if(st.c)selC.value=st.c;if(st.wish)wishEl.value=st.wish;
+  if(st.v&&$('v-'+st.v))$('v-'+st.v).checked=true;
+  btn.textContent=api?'送出投票':'複製我的投票';
+  hint.textContent=api?'填名字、選好後按「送出投票」。想改可以重送，會蓋掉自己原本那一票。':'選好後按「複製我的投票」，貼到群組裡，由 Nick 統計。';
+  function pick(){var r=f.querySelector('input[name="v"]:checked');return r?r.value:'';}
+  function park(v){return v==='b'?selB.value:(v==='c'?selC.value:'');}
+  function text(){
+    var v=pick();if(!v)return '';
+    var pb=selB.options[selB.selectedIndex].getAttribute('data-p');
+    var t={a:'選項 1｜維持只去夜間動物園（TWD 1,316）',
+           b:'選項 1｜不去夜間動物園，改成白天去「'+selB.value+'」（'+pb+'）',
+           c:'選項 2｜套票：夜間動物園＋'+selC.value+'（TWD 2,059）',
+           d:'選項 3｜都不去，改排市區行程'}[v];
+    var n=nameEl.value.trim();
+    return '【Day 3 萬態投票】'+(n?n+'：':'')+t;
+  }
+  function wish(){return canWish?wishEl.value.trim():'';}
+  function full(){var w=wish();return text()+(w?'\n許願：'+w:'');}
+  function save(){try{localStorage.setItem(VK,JSON.stringify(st));}catch(e){}}
+  function sync(){
+    var v=pick(),t=text(),n=nameEl.value.trim();
+    out.textContent=t||'還沒選';out.classList.toggle('on',!!t);
+    btn.disabled=!t||(api&&!n);
+    var os=f.querySelectorAll('.opt');for(var i=0;i<os.length;i++)os[i].classList.toggle('on',os[i].querySelector('input').checked);
+    st.v=v;st.b=selB.value;st.c=selC.value;st.name=n;st.wish=wishEl.value;save();
+  }
+  function showTally(d){
+    if(!d||!d.ok)return;
+    // the comment box only opens once the sheet backend can store it, so nothing typed is lost
+    canWish=(d.version||1)>=2;wishEl.disabled=!canWish;
+    $('wish-note').textContent=canWish?'留言只有 Nick 看得到，不會顯示在這一頁。':'留言功能準備中，晚點再回來填。';
+    var ul=$('tally-list');ul.innerHTML='';
+    ['a','b','c','d'].forEach(function(k){
+      var li=document.createElement('li'),n=d.counts[k]||0;
+      li.innerHTML='<span></span><b></b><i style="width:'+(d.total?Math.round(n/d.total*100):0)+'%"></i>';
+      li.firstChild.textContent=LABEL[k];li.children[1].textContent=n+' 票';ul.appendChild(li);
+    });
+    $('tally-who').textContent=d.total?'已投票 '+d.total+' 人：'+d.votes.map(function(x){return x.name+(x.park?'（'+x.park+'）':'');}).join('、'):'還沒有人投票。';
+    $('tally').hidden=false;
+  }
+  function copy(){
+    var t=full();
+    function ok(){hint.textContent='已複製。貼到群組就完成了。';}
+    function manual(){var r=document.createRange();r.selectNodeContents(out);var g=getSelection();g.removeAllRanges();g.addRange(r);hint.textContent='沒辦法自動複製。上面那行字已經選起來，請長按或按複製，再貼到群組。';}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,manual);else manual();
+  }
+  function send(){
+    var v=pick();btn.disabled=true;btn.textContent='送出中';
+    // text/plain keeps the browser from sending a preflight, which Apps Script cannot answer
+    fetch(api,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({id:st.id,name:nameEl.value.trim(),choice:v,park:park(v),text:text(),wish:wish(),ua:navigator.userAgent})})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(!d.ok)throw new Error(d.error||'failed');
+      st.sent=v;save();hint.textContent='已送出，謝謝。想改可以重選後再送一次。';btn.textContent='再送一次（會蓋掉原本的）';btn.disabled=false;showTally(d);
+    })
+    .catch(function(){hint.textContent='送出失敗，可能是網路問題。請再按一次；還是不行就把上面那行字複製貼到群組。';btn.textContent='再試一次';btn.disabled=false;});
+  }
+  f.addEventListener('change',sync);nameEl.addEventListener('input',sync);wishEl.addEventListener('input',sync);
+  if(api){wishEl.disabled=true;$('wish-note').textContent='讀取中';}
+  selB.addEventListener('change',function(){$('v-b').checked=true;sync();});
+  selC.addEventListener('change',function(){$('v-c').checked=true;sync();});
+  btn.addEventListener('click',function(){if(!text())return;if(api)send();else copy();});
+  f.addEventListener('submit',function(e){e.preventDefault();});
+  sync();
+  if(api)fetch(api,{redirect:'follow'}).then(function(r){return r.json();}).then(showTally).catch(function(){});
+})();
+
 /* start: today's day during the trip, otherwise the overview */
 var sg=new Date(Date.now()+8*3600000),today={'1/8':1,'1/9':2,'1/10':3,'1/11':4}[(sg.getUTCMonth()+1)+'/'+sg.getUTCDate()];
 (function(){var show=new Date('2027-01-09T19:30:00+08:00'),now=new Date(),n=Math.floor((show-now)/86400000);
   $('cd').innerHTML=now>show?'<span>已結束</span>':(n<1?'<b>今晚</b><span>開演</span>':'<b>'+n+'</b><span>天後開演</span>');})();
 var hm=location.hash.match(/^#d([1-4])$/);
 measure();
-if(/^#(flight|todo|tips)$/.test(location.hash))view(location.hash.slice(1));
+if(/^#(flight|todo|tips|vote)$/.test(location.hash))view(location.hash.slice(1));
 setDay(hm?+hm[1]:(sg.getUTCFullYear()===2027&&today?today:0));
 var booted=false;setTimeout(function(){booted=true;},400);
 window.addEventListener('resize',function(){measure();kick();});
