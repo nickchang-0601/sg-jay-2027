@@ -376,6 +376,24 @@ header{position:sticky;top:0;z-index:40}
 .tally li span,.tally li b{position:relative;z-index:1}
 .tally li i{position:absolute;left:0;top:0;bottom:0;background:var(--soft)}
 
+.vtabs{position:sticky;top:var(--stick-tabs,48px);z-index:30;display:flex;gap:var(--s2);background:var(--bg);padding:var(--s2) 0;margin:0 0 var(--s2)}
+.vtabs button{flex:1;min-height:44px;border:1.5px solid var(--line);border-radius:var(--r-pill);background:var(--surface);color:var(--muted);font-size:15px;font-weight:700}
+.vtabs button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+#sec-parks h2.pg:first-child,#sec-vote h2.pg:first-child{margin-top:var(--s3)}
+.next{display:block;width:100%;min-height:48px;margin:var(--s4) 0 var(--s2);border:1.5px solid var(--primary);border-radius:var(--r-md);background:var(--surface);color:var(--primary);font-size:16px;font-weight:700}
+.due{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1,4px) var(--s3);background:var(--accent-soft);border-radius:var(--r-md);padding:var(--s3) var(--s4);margin:0 0 var(--s4);font-size:16px;line-height:1.5}
+.due b{color:var(--accent-fg)}
+.due span{font-size:14px;color:var(--fg)}
+.done{display:flex;flex-direction:column;gap:2px;margin:var(--s3) 0 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);border:1.5px solid var(--d3);background:color-mix(in srgb,var(--d3) 8%,var(--surface));font-size:14px;line-height:1.5}
+.done b{color:var(--d3);font-size:16px}
+.parks .ph b{display:inline-flex;align-items:center}
+.parks a.ext{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-10px 0;color:var(--primary);text-decoration:none;border-radius:var(--r-sm)}
+.parks a.ext span{display:inline;margin:0;font-size:inherit;line-height:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.parks a.ext svg{flex:none}
+.opt:not(.on) select,.opt:not(.on) .fx{display:none}
+.opt.on .fx,.opt.on select{animation:optin .18s ease-out}
+@keyframes optin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.opt.on .fx,.opt.on select{animation:none}}
 .who2.q{font-weight:500;font-size:16px;line-height:1.6;margin-top:0}
 #v-wish{display:block;width:100%;font:inherit;font-size:16px;line-height:1.6;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-sm);padding:var(--s3);margin-top:var(--s2);resize:vertical;min-height:112px}
 #v-wish:disabled{background:var(--soft);color:var(--muted)}
@@ -484,24 +502,33 @@ header{position:sticky;top:0;z-index:40}
     </div></main>
 
 <main class="view page" id="v-vote" hidden><div>
+  <div class="vtabs" id="vtabs" role="tablist" aria-label="投票頁分區">
+    <button type="button" data-to="sec-parks" class="on">園區介紹</button>
+    <button type="button" data-to="sec-vote">行程投票<span id="vt-done" hidden> ✓</span></button>
+  </div>
+  <section id="sec-parks">
   <h2 class="pg">Day 3 要不要去萬態野生動物世界？</h2>
   <p class="lead">萬態野生動物世界（Mandai Wildlife Reserve）在新加坡北邊，從市區搭車約 40 分鐘。裡面有五個園區。</p>
 
   <ol class="parks">
-    <li><div class="ph"><b>夜間動物園</b><em>門票 TWD 1,316／人</em></div>
+    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/night-safari.html" target="_blank" rel="noopener" aria-label="夜間動物園官網介紹，另開視窗"><span>夜間動物園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b><em>門票 TWD 1,316／人</em></div>
       <span>全世界第一座夜間動物園，晚上 19:15 才開。先搭遊園車繞一圈，約 40 分鐘，沿路看獅子、大象、馬來貘；再下車走步道，近距離看豹、漁貓這些夜行動物。還有一場夜行動物表演。</span></li>
-    <li><div class="ph"><b>新加坡動物園</b><em>門票約 TWD 1,120／人</em></div>
-      <span>白天的開放式動物園，用壕溝和水道取代籠子。招牌是在樹上自由活動的紅毛猩猩，還有可以走進去的雨林溫室，狐猴、蝴蝶就在身邊。有海獅表演，走累了可以搭遊園車。</span></li>
-    <li><div class="ph"><b>河川生態園</b><em>門票約 TWD 1,030／人</em></div>
-      <span>以亞馬遜河、湄公河、長江等世界大河為主題的室內外水族館。有大貓熊館，還有一整面的大水槽看海牛在水裡游。可以加購搭船遊亞馬遜河的行程，沿岸看美洲豹和水豚。</span></li>
-    <li><div class="ph"><b>飛禽公園</b><em>門票約 TWD 1,120／人</em></div>
-      <span>2023 年新開的鳥園，號稱亞洲最大。特色是好幾座可以走進去的大鳥籠，鳥在頭頂飛，可以拿杯子餵吸蜜鸚鵡。另外有企鵝館、紅鶴，以及猛禽和鸚鵡的飛行表演。</span></li>
-    <li><div class="ph"><b>雨林探險園</b><em>門票約 TWD 1,250／人</em></div>
+    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/rainforest-wild-adventure.html" target="_blank" rel="noopener" aria-label="雨林探險園官網介紹，另開視窗"><span>雨林探險園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b><em>門票約 TWD 1,250／人</em></div>
       <span>最新的園區，主打「邊玩邊看動物」。分西區（亞洲雨林）和東區（非洲與馬達加斯加，2026 年 5 月才開，看得到㺢㹢狓、侏儒河馬、狐猴）。設施有高台跳躍、攀岩、彈跳網、洞穴爬行、樹頂吊橋、峽谷鞦韆和滑索，部分要另外預約或加價。要穿包鞋。</span></li>
+    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/singapore-zoo.html" target="_blank" rel="noopener" aria-label="新加坡動物園官網介紹，另開視窗"><span>新加坡動物園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b><em>門票約 TWD 1,120／人</em></div>
+      <span>白天的開放式動物園，用壕溝和水道取代籠子。招牌是在樹上自由活動的紅毛猩猩，還有可以走進去的雨林溫室，狐猴、蝴蝶就在身邊。有海獅表演，走累了可以搭遊園車。</span></li>
+    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/river-wonders.html" target="_blank" rel="noopener" aria-label="河川生態園官網介紹，另開視窗"><span>河川生態園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b><em>門票約 TWD 1,030／人</em></div>
+      <span>以亞馬遜河、湄公河、長江等世界大河為主題的室內外水族館。有大貓熊館，還有一整面的大水槽看海牛在水裡游。可以加購搭船遊亞馬遜河的行程，沿岸看美洲豹和水豚。</span></li>
+    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/bird-paradise.html" target="_blank" rel="noopener" aria-label="飛禽公園官網介紹，另開視窗"><span>飛禽公園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b><em>門票約 TWD 1,120／人</em></div>
+      <span>2023 年新開的鳥園，號稱亞洲最大。特色是好幾座可以走進去的大鳥籠，鳥在頭頂飛，可以拿杯子餵吸蜜鸚鵡。另外有企鵝館、紅鶴，以及猛禽和鸚鵡的飛行表演。</span></li>
   </ol>
   <p class="lead small">價格說明：夜間動物園和兩園套票是訂票網站上的台幣價。其他園區是官網成人票的新幣價，用 1 新幣約 22.8 台幣換算，實際以訂票當下為準。</p>
+  <button type="button" class="next" id="to-vote">看完了，去投票 ↓</button>
+  </section>
 
-  <h2 class="pg">投票</h2>
+  <section id="sec-vote">
+  <h2 class="pg">行程投票</h2>
+  <p class="due" id="due"><b>12/13（日）結束前投完就可以</b><span id="due-left"></span></p>
   <p class="lead">Day 3 現在排的是晚上去「夜間動物園」。可以想成台北動物園夜間開放的加強版，但它就是一座夜間動物園。要不要去、要不要多去一個園區，請大家選一個。</p>
 
   <form id="vote-form" class="vote" autocomplete="off">
@@ -510,20 +537,22 @@ header{position:sticky;top:0;z-index:40}
       <p class="fx"><i>對行程的影響</i>行程不變。白天照舊去甘榜格南，晚上去夜間動物園。</p></div></label>
     <label class="opt"><input type="radio" name="v" id="v-b" value="b"><div><b>想去別的園區，改成白天去</b>
       <select id="sel-b" aria-label="想去哪個園區">
+        <option value="" disabled selected>請選一個園區</option>
+        <option value="雨林探險園" data-p="約 TWD 1,250">雨林探險園（約 TWD 1,250）</option>
         <option value="新加坡動物園" data-p="約 TWD 1,120">新加坡動物園（約 TWD 1,120）</option>
         <option value="河川生態園" data-p="約 TWD 1,030">河川生態園（約 TWD 1,030）</option>
         <option value="飛禽公園" data-p="約 TWD 1,120">飛禽公園（約 TWD 1,120）</option>
-        <option value="雨林探險園" data-p="約 TWD 1,250">雨林探險園（約 TWD 1,250）</option>
       </select>
       <p class="fx"><i>對行程的影響</i>1/10 白天改去園區，下午的甘榜格南（哈芝巷、蘇丹回教堂、咖啡甜點）要拿掉。不去夜間動物園，晚上空出來另外安排。</p></div></label>
 
     <h3 class="grp">選項 2　買套票去兩個園區</h3>
     <label class="opt"><input type="radio" name="v" id="v-c" value="c"><div><b>夜間動物園＋白天再去一個</b><em>每人 TWD 2,059</em>
       <select id="sel-c" aria-label="白天想去哪個園區">
+        <option value="" disabled selected>請選白天要去的園區</option>
+        <option value="雨林探險園">夜間動物園＋雨林探險園（TWD 2,059）</option>
         <option value="新加坡動物園">夜間動物園＋新加坡動物園（TWD 2,059）</option>
         <option value="河川生態園">夜間動物園＋河川生態園（TWD 2,059）</option>
         <option value="飛禽公園">夜間動物園＋飛禽公園（TWD 2,059）</option>
-        <option value="雨林探險園">夜間動物園＋雨林探險園（TWD 2,059）</option>
       </select>
       <p class="fx"><i>對行程的影響</i>1/10 吃完午餐就過去，從下午到晚上幾乎都待在園區。要犧牲下午的甘榜格南（哈芝巷、蘇丹回教堂、咖啡甜點）。套票限同一天用完。</p></div></label>
 
@@ -544,6 +573,7 @@ header{position:sticky;top:0;z-index:40}
     <div class="ballot" id="ballot" aria-live="polite">還沒選</div>
     <button type="button" class="cta" id="v-send" disabled>送出投票</button>
     <p class="lead small" id="v-hint"></p>
+    <p class="done" id="v-done" hidden><b>已收到你的投票</b><span id="v-done-t"></span></p>
 
     <div class="tally" id="tally" hidden>
       <h3 class="grp">目前票數</h3>
@@ -551,6 +581,7 @@ header{position:sticky;top:0;z-index:40}
       <p class="lead small" id="tally-who"></p>
     </div>
   </form>
+  </section>
 </div></main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -924,11 +955,11 @@ for(var k=0;k<boxes.length;k++)(function(b){
   if(st.name)nameEl.value=st.name;if(st.b)selB.value=st.b;if(st.c)selC.value=st.c;if(st.wish)wishEl.value=st.wish;
   if(st.v&&$('v-'+st.v))$('v-'+st.v).checked=true;
   btn.textContent=api?'送出投票':'複製我的投票';
-  hint.textContent=api?'填名字、選好後按「送出投票」。想改可以重送，會蓋掉自己原本那一票。':'選好後按「複製我的投票」，貼到群組裡，由 Nick 統計。';
+  hint.textContent=api?'點一個選項會展開說明。填名字、選好後按「送出投票」。想改可以重送，會蓋掉自己原本那一票。':'選好後按「複製我的投票」，貼到群組裡，由 Nick 統計。';
   function pick(){var r=f.querySelector('input[name="v"]:checked');return r?r.value:'';}
   function park(v){return v==='b'?selB.value:(v==='c'?selC.value:'');}
   function text(){
-    var v=pick();if(!v)return '';
+    var v=pick();if(!v||((v==='b'||v==='c')&&!park(v)))return '';
     var pb=selB.options[selB.selectedIndex].getAttribute('data-p');
     var t={a:'選項 1｜維持只去夜間動物園（TWD 1,316）',
            b:'選項 1｜不去夜間動物園，改成白天去「'+selB.value+'」（'+pb+'）',
@@ -942,7 +973,7 @@ for(var k=0;k<boxes.length;k++)(function(b){
   function save(){try{localStorage.setItem(VK,JSON.stringify(st));}catch(e){}}
   function sync(){
     var v=pick(),t=text(),n=nameEl.value.trim();
-    out.textContent=t||'還沒選';out.classList.toggle('on',!!t);
+    out.textContent=t||(v?'請先在選項裡選一個園區':'還沒選');out.classList.toggle('on',!!t);
     btn.disabled=!t||(api&&!n);
     var os=f.querySelectorAll('.opt');for(var i=0;i<os.length;i++)os[i].classList.toggle('on',os[i].querySelector('input').checked);
     st.v=v;st.b=selB.value;st.c=selC.value;st.name=n;st.wish=wishEl.value;save();
@@ -958,7 +989,7 @@ for(var k=0;k<boxes.length;k++)(function(b){
       li.innerHTML='<span></span><b></b><i style="width:'+(d.total?Math.round(n/d.total*100):0)+'%"></i>';
       li.firstChild.textContent=LABEL[k];li.children[1].textContent=n+' 票';ul.appendChild(li);
     });
-    $('tally-who').textContent=d.total?'已投票 '+d.total+' 人：'+d.votes.map(function(x){return x.name+(x.park?'（'+x.park+'）':'');}).join('、'):'還沒有人投票。';
+    $('tally-who').textContent=d.total?'8 人中已投 '+d.total+' 人：'+d.votes.map(function(x){return x.name+(x.park?'（'+x.park+'）':'');}).join('、'):'還沒有人投票。';
     $('tally').hidden=false;
   }
   function copy(){
@@ -975,10 +1006,25 @@ for(var k=0;k<boxes.length;k++)(function(b){
     .then(function(r){return r.json();})
     .then(function(d){
       if(!d.ok)throw new Error(d.error||'failed');
-      st.sent=v;save();hint.textContent='已送出，謝謝。想改可以重選後再送一次。';btn.textContent='再送一次（會蓋掉原本的）';btn.disabled=false;showTally(d);
+      st.sent=v;st.sentText=text();save();hint.textContent='想改可以重選後再送一次。';btn.textContent='再送一次（會蓋掉原本的）';btn.disabled=false;showTally(d);done();
+      setTimeout(function(){var y=$('v-done').getBoundingClientRect().top+window.scrollY-off()-8;window.scrollTo({top:y,behavior:'smooth'});},60);
     })
     .catch(function(){hint.textContent='送出失敗，可能是網路問題。請再按一次；還是不行就把上面那行字複製貼到群組。';btn.textContent='再試一次';btn.disabled=false;});
   }
+  /* sub tabs, deadline and "already voted" state */
+  var vt=document.querySelectorAll('#vtabs button'),secP=$('sec-parks'),secV=$('sec-vote');
+  function off(){return navH()+$('vtabs').getBoundingClientRect().height;}
+  function go(id){var y=$(id).getBoundingClientRect().top+window.scrollY-off()-4;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}
+  function spy(){if($('v-vote').hidden)return;var on=secV.getBoundingClientRect().top<=off()+24?'sec-vote':'sec-parks';
+    for(var i=0;i<vt.length;i++)vt[i].classList.toggle('on',vt[i].dataset.to===on);}
+  for(var q=0;q<vt.length;q++)vt[q].addEventListener('click',function(){go(this.dataset.to);});
+  $('to-vote').addEventListener('click',function(){go('sec-vote');});
+  window.addEventListener('scroll',spy,{passive:true});
+  function done(){if(!st.sent)return;$('v-done').hidden=false;$('vt-done').hidden=false;
+    $('v-done-t').textContent=(st.sentText||'').replace('【Day 3 萬態投票】','')+'。12/13（日）前都可以改。';}
+  (function(){var end=new Date('2026-12-14T00:00:00+08:00'),n=Math.ceil((end-new Date())/86400000);
+    $('due-left').textContent=n>1?'還有 '+n+' 天':(n===1?'今天是最後一天':'已過截止日，還沒投的請直接跟 Nick 說');})();
+  done();
   f.addEventListener('change',sync);nameEl.addEventListener('input',sync);wishEl.addEventListener('input',sync);
   if(api){wishEl.disabled=true;$('wish-note').textContent='讀取中';}
   selB.addEventListener('change',function(){$('v-b').checked=true;sync();});
