@@ -866,7 +866,7 @@ function renderAll(){
   sheet.style.setProperty('--c','var(--home)');
   var show=new Date('2027-01-09T19:30:00+08:00'),now=new Date(),n=Math.floor((show-now)/86400000);
   var cd=now>show?'<span>已結束</span>':(n<1?'<b>今晚</b><span>開演</span>':'<b>'+n+'</b><span>天後開演</span>');
-  sh.innerHTML='<div class="t"><b>點一天，地圖只亮那天的點</b></div>';
+  sh.innerHTML='<div class="t"><b>點一天看當天的地圖，往下拉看全行程地圖</b></div>';
   var h='<div class="days" style="margin-top:4px">';
   DAYS.forEach(function(d){h+='<button type="button" data-d="'+d.id+'" style="--c:var(--d'+d.id+')"><small>Day '+d.id+' · '+d.date+'</small><b>'+esc(d.title)+'</b><span>'+esc(d.hi)+'</span></button>';});
   h+='</div><h3 class="sec">這次沒排到的地方</h3><ul class="off">';
@@ -880,7 +880,8 @@ function renderAll(){
 function setDay(d,keepView){
   clearSel();cur=d;
   $('v-trip').classList.toggle('has-day',!!d);
-  if(booted)setFull(false);
+  // overview opens with the map folded so the plan reads at a glance; picking a day brings the map back
+  setFull(!d);
   var tabs=document.querySelectorAll('#dtabs button');
   for(var i=0;i<tabs.length;i++){var onT=tabs[i].dataset.day==d;tabs[i].setAttribute('aria-pressed',onT?'true':'false');if(onT&&tabs[i].scrollIntoView)tabs[i].scrollIntoView({inline:'nearest',block:'nearest'});}
   var pts=[HOME];
