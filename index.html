@@ -405,6 +405,13 @@ header{position:sticky;top:0;z-index:40}
 .who2.q{font-weight:500;font-size:16px;line-height:1.6;margin-top:0}
 #v-wish{display:block;width:100%;font:inherit;font-size:16px;line-height:1.6;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-sm);padding:var(--s3);margin-top:var(--s2);resize:vertical;min-height:112px}
 #v-wish:disabled{background:var(--soft);color:var(--muted)}
+/* wide screens: keep the phone layout as one centred column instead of stretching it edge to edge */
+@media (min-width:800px){
+.nav{max-width:720px;margin:0 auto}
+#v-trip{max-width:720px;margin:0 auto;min-height:100vh;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.view.page>div{max-width:720px}
+.view.page{padding-top:var(--s4)}
+}
 </style>
 </head>
 <body>
