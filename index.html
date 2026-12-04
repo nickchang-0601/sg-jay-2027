@@ -394,6 +394,14 @@ header{position:sticky;top:0;z-index:40}
 .opt.on .fx,.opt.on select{animation:optin .18s ease-out}
 @keyframes optin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.opt.on .fx,.opt.on select{animation:none}}
+.nav .nw{position:relative;display:inline-block}
+.nav .dot{position:absolute;top:-3px;right:-9px;width:8px;height:8px;border-radius:50%;background:#dc2626;box-shadow:0 0 0 2px var(--surface)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.grab.nudge::before{animation:nudge 1.2s ease-in-out 1}
+@keyframes nudge{0%,40%,80%,100%{transform:none}20%,60%{transform:translateY(7px)}}
+@media (prefers-reduced-motion:reduce){.grab.nudge::before{animation:none}}
+.sh .t.hint{flex:1;text-align:center}
+.sh .t.hint b{font-size:16px;color:var(--muted)}
 .who2.q{font-weight:500;font-size:16px;line-height:1.6;margin-top:0}
 #v-wish{display:block;width:100%;font:inherit;font-size:16px;line-height:1.6;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-sm);padding:var(--s3);margin-top:var(--s2);resize:vertical;min-height:112px}
 #v-wish:disabled{background:var(--soft);color:var(--muted)}
@@ -403,10 +411,10 @@ header{position:sticky;top:0;z-index:40}
 <header>
   <nav class="nav" id="nav" aria-label="主選單">
     <button type="button" data-v="trip" aria-pressed="true">行程</button>
+    <button type="button" data-v="vote" aria-pressed="false"><span class="nw">行程投票<i class="dot" id="vote-dot" hidden></i></span><span class="sr" id="vote-dot-sr" hidden>（新）</span></button>
     <button type="button" data-v="flight" aria-pressed="false">航班</button>
     <button type="button" data-v="todo" aria-pressed="false">待辦</button>
     <button type="button" data-v="tips" aria-pressed="false">須知</button>
-    <button type="button" data-v="vote" aria-pressed="false">行程投票</button>
   </nav>
 </header>
 
@@ -866,7 +874,7 @@ function renderAll(){
   sheet.style.setProperty('--c','var(--home)');
   var show=new Date('2027-01-09T19:30:00+08:00'),now=new Date(),n=Math.floor((show-now)/86400000);
   var cd=now>show?'<span>已結束</span>':(n<1?'<b>今晚</b><span>開演</span>':'<b>'+n+'</b><span>天後開演</span>');
-  sh.innerHTML='<div class="t"><b>點一天看當天的地圖，往下拉看全行程地圖</b></div>';
+  sh.innerHTML='<div class="t hint"><b>點擊看當日地圖，下拉看全行程地圖</b></div>';
   var h='<div class="days" style="margin-top:4px">';
   DAYS.forEach(function(d){h+='<button type="button" data-d="'+d.id+'" style="--c:var(--d'+d.id+')"><small>Day '+d.id+' · '+d.date+'</small><b>'+esc(d.title)+'</b><span>'+esc(d.hi)+'</span></button>';});
   h+='</div><h3 class="sec">這次沒排到的地方</h3><ul class="off">';
@@ -929,7 +937,28 @@ function view(v){
   for(var i=0;i<nb.length;i++)nb[i].setAttribute('aria-pressed',nb[i].dataset.v===v?'true':'false');
   window.scrollTo(0,0);
   if(v==='trip')setTimeout(function(){measure();kick();},30);
+  if(v==='vote')seen('vote');
+  if(v==='trip')nudge();
 }
+/* first-visit cues, remembered per device: a red dot on the vote tab until it is opened,
+   and two small bounces on the pull handle to show the map can be pulled down */
+var SEEN='sg-jay-trip-seen',seenSt={};
+try{seenSt=JSON.parse(localStorage.getItem(SEEN)||'{}')||{};}catch(e){}
+function seen(k){
+  if(k==='vote'){$('vote-dot').hidden=true;$('vote-dot-sr').hidden=true;}
+  if(seenSt[k])return;seenSt[k]=1;try{localStorage.setItem(SEEN,JSON.stringify(seenSt));}catch(e){}
+}
+function nudge(){
+  if(seenSt.pull)return;
+  setTimeout(function(){
+    if(seenSt.pull||$('v-trip').hidden||!isFull())return;
+    var g=$('grab');g.classList.remove('nudge');void g.offsetWidth;g.classList.add('nudge');
+    // take the class off afterwards: a hidden-then-shown element replays its CSS animation
+    setTimeout(function(){g.classList.remove('nudge');},1500);
+    seen('pull');
+  },900);
+}
+if(!seenSt.vote){$('vote-dot').hidden=false;$('vote-dot-sr').hidden=false;}
 var nb=document.querySelectorAll('#nav button');
 for(var j=0;j<nb.length;j++)nb[j].addEventListener('click',function(){view(this.dataset.v);});
 
@@ -1044,6 +1073,7 @@ var hm=location.hash.match(/^#d([1-4])$/);
 measure();
 if(/^#(flight|todo|tips|vote)$/.test(location.hash))view(location.hash.slice(1));
 setDay(hm?+hm[1]:(sg.getUTCFullYear()===2027&&today?today:0));
+nudge();
 var booted=false;setTimeout(function(){booted=true;},400);
 window.addEventListener('resize',function(){measure();kick();});
 [60,400,1200,2500].forEach(function(t){setTimeout(kick,t);});
