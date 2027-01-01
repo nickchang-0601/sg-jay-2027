@@ -418,7 +418,7 @@ header{position:sticky;top:0;z-index:40}
 <header>
   <nav class="nav" id="nav" aria-label="主選單">
     <button type="button" data-v="trip" aria-pressed="true">行程</button>
-    <button type="button" data-v="vote" aria-pressed="false"><span class="nw">行程投票<i class="dot" id="vote-dot" hidden></i></span><span class="sr" id="vote-dot-sr" hidden>（新）</span></button>
+    <button type="button" data-v="vote" aria-pressed="false"><span class="nw">動物園定案<i class="dot" id="vote-dot" hidden></i></span><span class="sr" id="vote-dot-sr" hidden>（新）</span></button>
     <button type="button" data-v="flight" aria-pressed="false">航班</button>
     <button type="button" data-v="todo" aria-pressed="false">待辦</button>
     <button type="button" data-v="tips" aria-pressed="false">須知</button>
@@ -482,7 +482,7 @@ header{position:sticky;top:0;z-index:40}
       <p class="note">打勾只會記在你自己的手機上。</p>
       <ul class="check">
         <li><label><input type="checkbox" id="c-ticket"><div><b>確認演唱會門票在手機裡</b><span><span class="who">Nick</span> · 出發前把票存好，截圖備份</span></div></label></li>
-        <li><label><input type="checkbox" id="c-safari"><div><b>買夜間動物園門票，1/10 的 19:15 場</b><span><span class="who">待認領</span> · 只能線上買，成人約 S$56，8 個人要買同一個時段</span></div></label></li>
+        <li><label><input type="checkbox" id="c-safari" checked><div><b>動物園票已購買完成：7 張套票</b><span><span class="who">已完成</span> · Rainforest Wild Asia＋Night Safari 套票已買好（7 人）；另外 1 人晚上只去夜間動物園，用免費公關票</span></div></label></li>
         <li><label><input type="checkbox" id="c-kek"><div><b>訂瓊榮記 1/10 中午 12:00，8 位</b><span><span class="who">待認領</span></span></div></label></li>
         <li><label><input type="checkbox" id="c-sgac"><div><b>填新加坡電子入境卡 SG Arrival Card</b><span><span class="who">每個人</span> · 抵達前三天內上網填，免費 · <a href="https://eservices.ica.gov.sg/arrivalcard" target="_blank" rel="noopener">官方填寫頁 ↗</a></span></div></label></li>
         <li><label><input type="checkbox" id="c-sim"><div><b>買網卡或 eSIM、下載 Grab</b><span><span class="who">每個人</span> · Grab 先綁好信用卡</span></div></label></li>
@@ -517,13 +517,13 @@ header{position:sticky;top:0;z-index:40}
     </div></main>
 
 <main class="view page" id="v-vote" hidden><div>
-  <div class="vtabs" id="vtabs" role="tablist" aria-label="投票頁分區">
+  <div class="vtabs" id="vtabs" role="tablist" aria-label="動物園頁分區">
     <button type="button" data-to="sec-parks" class="on">園區介紹</button>
-    <button type="button" data-to="sec-vote">行程投票<span id="vt-done" hidden> ✓</span></button>
+    <button type="button" data-to="sec-vote">動物園定案<span id="vt-done" hidden> ✓</span></button>
   </div>
   <section id="sec-parks">
-  <h2 class="pg">Day 3 要不要去萬態野生動物世界？</h2>
-  <p class="lead">萬態野生動物世界（Mandai Wildlife Reserve）在新加坡北邊，從市區搭車約 40 分鐘。裡面有五個園區。</p>
+  <h2 class="pg">Day 3 萬態動物園分組定案</h2>
+  <p class="lead">萬態野生動物世界（Mandai Wildlife Reserve）在新加坡北邊，從市區搭車約 40 分鐘。裡面有五個園區。這次定案去 Rainforest Wild Asia＋Night Safari 兩個園區，套票已買好 7 張；另外 1 人晚上只去夜間動物園，用免費公關票。</p>
 
   <ol class="parks">
     <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/night-safari.html" target="_blank" rel="noopener" aria-label="夜間動物園官網介紹，另開視窗"><span>夜間動物園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b><em>門票 TWD 1,316／人</em></div>
@@ -537,16 +537,16 @@ header{position:sticky;top:0;z-index:40}
     <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/bird-paradise.html" target="_blank" rel="noopener" aria-label="飛禽公園官網介紹，另開視窗"><span>飛禽公園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b><em>門票約 TWD 1,120／人</em></div>
       <span>2023 年新開的鳥園，號稱亞洲最大。特色是好幾座可以走進去的大鳥籠，鳥在頭頂飛，可以拿杯子餵吸蜜鸚鵡。另外有企鵝館、紅鶴，以及猛禽和鸚鵡的飛行表演。</span></li>
   </ol>
-  <p class="lead small">價格說明：夜間動物園和兩園套票是訂票網站上的台幣價。其他園區是官網成人票的新幣價，用 1 新幣約 22.8 台幣換算，實際以訂票當下為準。</p>
-  <button type="button" class="next" id="to-vote">看完了，去投票 ↓</button>
+  <p class="lead small">票券說明：Rainforest Wild Asia＋Night Safari 兩園區套票已購買完成（7 張）；另外 1 人晚上只去夜間動物園，用免費公關票。</p>
+  <button type="button" class="next" id="to-vote">看完了，看動物園分組定案 ↓</button>
   </section>
 
   <section id="sec-vote">
-  <h2 class="pg">行程投票</h2>
-  <p class="due" id="due"><b>12/13（日）結束前投完就可以</b><span id="due-left"></span></p>
-  <p class="lead">Day 3 現在排的是晚上去「夜間動物園」。可以想成台北動物園夜間開放的加強版，但它就是一座夜間動物園。要不要去、要不要多去一個園區，請大家選一個。</p>
+  <h2 class="pg">1/10 動物園分組（已定案）</h2>
+  <p class="due" id="due"><b>動物園票已購買完成（7 張套票），不用再投票</b><span id="due-left" hidden></span></p>
+  <p class="lead">已定案：8 人分成兩組。早上 7 人去萬態動物園兩個園區（Rainforest Wild Asia 雨林探險＋Night Safari 夜間動物園套票，已買好 7 張）；另外 1 人晚上才來會合，只去夜間動物園（用免費公關票）。動物園票已購買完成，不用再投票或買票。</p>
 
-  <form id="vote-form" class="vote" autocomplete="off">
+  <form id="vote-form" class="vote" hidden autocomplete="off">
     <h3 class="grp">選項 1　只去一個園區</h3>
     <label class="opt"><input type="radio" name="v" id="v-a" value="a"><div><b>維持只去夜間動物園</b><em>每人 TWD 1,316</em>
       <p class="fx"><i>對行程的影響</i>行程不變。白天照舊去甘榜格南，晚上去夜間動物園。</p></div></label>
@@ -610,10 +610,10 @@ var HOME=[1.28795,103.8493], HOMEQ='Cube Social Boutique Capsule Hotel Boat Quay
 var IC={eat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v6a2 2 0 0 0 4 0V3M7 3v18M17 3c-2 2-3 5-3 9h3m0-9v18"/></svg>',see:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>',rest:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>',show:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>',fly:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l7 3 3 7zM10 14l5-5"/></svg>',bar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14l-7 8zM12 12v8M8 20h8"/></svg>',home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V7M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5M7 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>',go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4M4 16h16M6 16v2M18 16v2M4 12h16"/></svg>'};
 // item: [time, name, category, tag, tagKind, description, [lat,lng] | 'home' | null, Google Maps query]
 var DAYS=[
-{id:1,date:'1/8（五）',title:'抵達＋濱海灣夜景',hi:'松發肉骨茶 · 魚尾獅 · 老巴剎沙嗲 · 兩場燈光秀',note:'下飛機先吃肉骨茶，傍晚看魚尾獅，晚餐到老巴剎吃沙嗲，吃飽再去看 20:45 的超級樹和 22:00 的水舞秀。',items:[
- ['13:05','抵達樟宜機場','fly','','','入境、領行李後搭 Grab 到旅館，約 25 分鐘，8 個人分兩台。搭地鐵到 Raffles Place 站約 50 分鐘。',[1.36271,103.98953],'Changi Airport Terminal 1'],
- ['15:00','旅館 Check-in','home','','','放行李、換短袖。','home',HOMEQ],
- ['15:30','松發肉骨茶','eat','免訂位','','胡椒味的新加坡式肉骨茶，湯可以一直續。旅館走路約 5 分鐘。',[1.28902,103.84771],'Song Fa Bak Kut Teh 11 New Bridge Road'],
+{id:1,date:'1/8（五）',title:'抵達＋濱海灣夜景',hi:'The Arcade 換錢 · 松發肉骨茶 · 魚尾獅 · 老巴剎沙嗲 · 兩場燈光秀',note:'出機場搭計程車到飯店 check in 後，先步行到 Raffles Place 的 The Arcade 換新幣小鈔，再吃肉骨茶，傍晚看魚尾獅，晚餐到老巴剎吃沙嗲，吃飽再去看 20:45 的超級樹和 22:00 的水舞秀。',items:[
+ ['13:05','抵達樟宜機場','fly','','','入境、領行李後搭計程車（Grab）到旅館，約 25 分鐘，8 個人分兩台。搭地鐵到 Raffles Place 站約 50 分鐘。',[1.36271,103.98953],'Changi Airport Terminal 1'],
+ ['15:00','旅館 Check-in','home','','','放行李、換短袖，check in 後先步行去 The Arcade 換錢。','home',HOMEQ],
+ ['15:20','The Arcade 換錢','see','平日 09:00–18:00','ok','出機場搭計程車到飯店 check in 之後，先步行到 Raffles Place 的 The Arcade（11 Collyer Quay）換新幣小鈔，小販中心用，換 S$2／S$5／S$10。The Arcade 平日約 09:00–18:00、週日關門，所以第一天（週五）下午先換好，再去松發肉骨茶。',[1.2839,103.8515],'The Arcade 11 Collyer Quay Singapore'],['16:15','松發肉骨茶','eat','免訂位','','胡椒味的新加坡式肉骨茶，湯可以一直續。換完錢從 The Arcade 走過去。',[1.28902,103.84771],'Song Fa Bak Kut Teh 11 New Bridge Road'],
  ['17:00','魚尾獅公園','see','免費','ok','沿新加坡河散步過去約 10 分鐘。傍晚最好拍，對面就是金沙酒店。拍完沿海灣慢慢走去老巴剎，約 12 分鐘。',[1.28569,103.85416],'Merlion Park Singapore'],
  ['18:30','晚餐：老巴剎沙嗲街','eat','免訂位','','百年鐵棚小販中心。旁邊的街道晚上 7 點左右封街擺桌，沙嗲攤開始烤，雞、羊、蝦都點，配啤酒。早一點到先佔 8 個人的位子，棚內的攤位可以先點。',[1.28062,103.85048],'Lau Pa Sat Satay Street'],
  ['20:15','濱海灣花園・超級樹','see','免費','ok','從老巴剎旁的 Downtown 站搭一站到 Bayfront 站，再走約 10 分鐘；或搭 Grab 約 10 分鐘，分兩台。20:45 燈光秀，約 15 分鐘，躺在樹下看。雲霧林、花穹兩個冷室要另外買票。',[1.282,103.86394],'Supertree Grove Gardens by the Bay'],
@@ -632,15 +632,15 @@ var DAYS=[
  ['22:30','芽籠九巷宵夜','eat','免訂位','','散場地鐵站會塞爆，直接走路約 20 分鐘到芽籠。砂鍋田雞粥配宮保田雞，隔壁的牛肉河粉也很有名。備案：回旅館旁 24 小時的 BK Eating House。',[1.31218,103.87655],'Geylang Lor 9 Fresh Frog Porridge 235 Geylang Road'],
  ['00:00','克拉碼頭','bar','自由參加','','Nick 會跟朋友去喝酒、跑夜店，想跟的一起來，想睡的搭 Grab 回旅館。',[1.28864,103.84657],'Clarke Quay Singapore']
 ]},
-{id:3,date:'1/10（日）',title:'睡飽＋夜間動物園',hi:'瓊榮記煮炒 · 哈芝巷 · 印度煎餅 · 夜間動物園',note:'早上不排行程，睡到自然醒。中午集合吃煮炒，晚上去看夜行動物。',items:[
- ['11:30','旅館大廳集合','home','','','搭 Grab 約 15 分鐘到午餐地點。','home',HOMEQ],
+{id:3,date:'1/10（日）',title:'萬態動物園分組＋夜間動物園',hi:'Rainforest Wild Asia（7 人）· 瓊榮記煮炒 · 哈芝巷 · 印度煎餅 · 夜間動物園',note:'8 人分成兩組：早上 7 人去萬態動物園 Rainforest Wild Asia 雨林探險，晚上再去 Night Safari 夜間動物園（兩園區套票已買好 7 張）；另外 1 人晚上才來會合，只去夜間動物園（用免費公關票）。中午照原行程集合吃煮炒。',items:[
+ ['09:00','Rainforest Wild Asia 雨林探險（7 人）','see','套票已買好','ok','早上 7 人先去萬態動物園的 Rainforest Wild Asia 雨林探險，用已買好的 Rainforest Wild Asia＋Night Safari 夜間動物園套票（共 7 張）。另外 1 人不參加早上行程，晚上才到夜間動物園會合。',[1.4043,103.7895],'Rainforest Wild Asia Singapore'],['11:30','旅館大廳集合','home','','','搭 Grab 約 15 分鐘到午餐地點。','home',HOMEQ],
  ['12:00','瓊榮記海鮮 KEK','eat','待訂位','todo','組屋樓下的在地煮炒店。合菜一起點：螃蟹、月光河粉、咖啡排骨。螃蟹是時價，點一兩隻大家分。',[1.28607,103.80342],'Keng Eng Kee Seafood 124 Bukit Merah Lane 1'],
  ['14:30','哈芝巷','see','免費','ok','滿牆塗鴉的小巷、小店和選物店，隨意逛。',[1.30123,103.85873],'Haji Lane Singapore'],
  ['15:00','蘇丹回教堂','see','免費','ok','金色圓頂，甘榜格南的地標。',[1.30198,103.85929],'Sultan Mosque Singapore'],
  ['15:30','咖啡店或甜點','rest','','','哈芝巷一帶很多選擇：Nirvana 甜品店、Momolato 義式冰淇淋。想吃鹹的去回教堂對面的 Zam Zam 吃印度煎餅。',null,''],
  ['17:45','晚餐：Springleaf Prata Place','eat','免訂位','','去動物園路上的印度煎餅名店，米其林指南有收錄。煎餅現做，沾咖哩吃，也有印度炒麵和拉茶。17:15 從甘榜格南搭 Grab 出發，約 25 分鐘。',[1.39706,103.8188],'Springleaf Prata Place 1 Thong Soon Avenue'],
- ['18:50','搭車去夜間動物園','go','','','從餐廳搭 Grab 約 10 分鐘。',null,''],
- ['19:15','夜間動物園','see','待買票','todo','先搭遊園車繞一圈，約 40 分鐘，再挑一兩條步道慢慢走。開到午夜，不用趕。',[1.40135,103.789],'Night Safari Singapore'],
+ ['18:50','搭車去夜間動物園','go','','','從餐廳搭 Grab 約 10 分鐘，另外 1 人晚上到夜間動物園會合。',null,''],
+ ['19:15','夜間動物園（8 人會合）','see','套票＋免費公關票','ok','晚上 8 人會合：早上那 7 人用已買好的套票入園，另外 1 人晚上才來、只去夜間動物園，用免費公關票。先搭遊園車繞一圈，約 40 分鐘，再挑一兩條步道慢慢走。開到午夜，不用趕。',[1.40135,103.789],'Night Safari Singapore'],
  ['22:00','回旅館','home','','','門口排計程車或叫 Grab。','home',HOMEQ]
 ]},
 {id:4,date:'1/11（一）',title:'星耀樟宜＋回家',hi:'星耀樟宜 · 14:25 起飛',note:'最後一天不排景點，提早到機場逛星耀樟宜。',items:[
