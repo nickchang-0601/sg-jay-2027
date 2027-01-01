@@ -412,7 +412,7 @@ header{position:sticky;top:0;z-index:40}
 .view.page>div{max-width:720px}
 .view.page{padding-top:var(--s4)}
 }
-</style>
+/* ===== 2027 redesign: bento / hairline / glass / grain / beam ===== */ @property --beam{syntax:'<angle>';initial-value:0deg;inherits:false} :root{--bg:#f3f5f4;--card:#fff;--ink:#101816;--sub:#5b6a65;--line:rgba(16,24,22,.08);--acc:#0b6b5c;--acc2:#084f43;--tint:#e7f1ee;--gold:#e9c979;--r:20px} html{scroll-behavior:smooth} body{background:radial-gradient(120% 60% at 50% -10%,#e2efeb 0,transparent 60%),var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased} main{padding:24px 16px 64px} h1{font-size:clamp(30px,8vw,44px);letter-spacing:-.02em;line-height:1.12;margin:8px 0 8px} .eyebrow{letter-spacing:.18em;color:var(--acc);font-weight:700} .sub{color:var(--sub)} header{top:0;background:rgba(243,245,244,.72);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--line);box-shadow:none;padding:10px 16px} .brand{letter-spacing:-.01em} nav{gap:4px;padding:4px;background:rgba(16,24,22,.05);border:1px solid var(--line);border-radius:999px} nav button{border-radius:999px;padding:9px 13px;min-height:40px;transition:background .18s,color .18s,transform .12s} nav button.on{background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(16,24,22,.18)} button,a.btn,.day,.card,.eat .card{transition:transform .14s ease,background .18s,border-color .18s,box-shadow .18s} button:active,a.btn:active,.day:active{transform:scale(.97)} :focus-visible{outline:3px solid rgba(11,107,92,.45);outline-offset:2px;border-radius:8px} .gig{position:relative;overflow:hidden;border-radius:28px;padding:28px 22px;color:#f4faf8;border:1px solid transparent;background:linear-gradient(160deg,rgba(6,32,27,.55),rgba(6,32,27,.88) 70%) padding-box,linear-gradient(150deg,#0e5a4c,#06231e 65%) padding-box,conic-gradient(from var(--beam),transparent 0 72%,var(--gold) 86%,transparent 100%) border-box;animation:beam 8s linear infinite;box-shadow:0 24px 48px -24px rgba(6,35,30,.55)} @keyframes beam{to{--beam:360deg}} .gig::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")} .gig>*{position:relative} .gig .k{letter-spacing:.22em;color:var(--gold)} .gig h2{font-size:26px;letter-spacing:-.01em} .gig .cd{gap:8px} .gig .cd div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:16px;padding:12px 0} .gig .n{font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 0,#d7e2dd 42%,#8fa79e 54%,#f2f7f4 100%);-webkit-background-clip:text;background-clip:text;color:transparent} .days{display:grid;grid-template-columns:1fr 1fr;gap:8px} .day{border:1px solid var(--line);box-shadow:none;border-radius:var(--r);padding:18px 16px;text-align:left;min-height:104px} .day:hover{border-color:rgba(11,107,92,.35);transform:translateY(-2px)} .day:nth-child(2){grid-column:span 2;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent} .day:nth-child(2) .d,.day:nth-child(2) .w{color:rgba(255,255,255,.82)} .day .d{font-variant-numeric:tabular-nums;letter-spacing:.06em} .day .t{font-size:19px;letter-spacing:-.01em} h2.pg{font-size:24px;letter-spacing:-.02em;margin:32px 0 12px} .card,.note,.flight,.park,.opt,.vote,.todo li,.info li{border:1px solid var(--line);box-shadow:none;border-radius:var(--r)} .card{padding:18px} .eat{gap:8px} .eat .card{border-radius:var(--r);padding:16px} .eat .card:first-child{grid-column:span 2;background:var(--tint)} .dtabs,.vtabs{background:rgba(243,245,244,.78);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);scrollbar-width:none} .dtabs button,.vtabs button{border-radius:999px;min-height:44px;padding:10px 16px;font-variant-numeric:tabular-nums} .dtabs button.on,.vtabs button.on{background:var(--ink);color:#fff} .rows{gap:8px} .rows li{border:1px solid var(--line);box-shadow:none;border-radius:var(--r);padding:16px;animation:rise .45s cubic-bezier(.2,.7,.2,1) both} .rows li:nth-child(2){animation-delay:.04s}.rows li:nth-child(3){animation-delay:.08s}.rows li:nth-child(4){animation-delay:.12s}.rows li:nth-child(5){animation-delay:.16s}.rows li:nth-child(6){animation-delay:.2s}.rows li:nth-child(7){animation-delay:.24s}.rows li:nth-child(8){animation-delay:.28s}.rows li:nth-child(n+9){animation-delay:.32s} @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}} .rows .t{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";color:var(--acc)} .rows li.now{border-color:rgba(11,107,92,.45);background:var(--tint);box-shadow:inset 3px 0 0 var(--acc)} .rows li.now .t::after{content:" 現在";font-size:11px;background:var(--acc);color:#fff;border-radius:999px;padding:2px 7px;vertical-align:2px} .rows li.next{border-color:rgba(233,201,121,.8)} .rows li.next .t::after{content:" 下一站";font-size:11px;background:var(--gold);color:#3a2f10;border-radius:999px;padding:2px 7px;vertical-align:2px} .tag{border:1px solid var(--line);background:rgba(16,24,22,.04);border-radius:999px} a.map,a.btn,.next,.fab{border-radius:999px;min-height:44px} a.map{border:1px solid var(--line);background:#fff} .next{background:var(--ink);box-shadow:0 14px 28px -14px rgba(16,24,22,.5)} .fab,.toast,.sheet,.grab{box-shadow:0 24px 48px -16px rgba(16,24,22,.35)} .grab{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--line)} .mapframe{border:1px solid var(--line);border-radius:24px;box-shadow:none;overflow:hidden} input,select,textarea{border:1px solid var(--line);border-radius:14px;min-height:48px} input:focus,select:focus,textarea:focus{outline:3px solid rgba(11,107,92,.35);border-color:var(--acc)} section.on{animation:rise .35s cubic-bezier(.2,.7,.2,1) both} @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}} </style>
 </head>
 <body>
 <header>
@@ -470,11 +470,11 @@ header{position:sticky;top:0;z-index:40}
         <div class="fl"><div><b>08:20</b><small>桃園 TPE</small></div><div class="ar">4h45m →</div><div><b>13:05</b><small>樟宜 SIN</small></div></div></div>
       <div class="card"><h4>回程 1/11（一）· 華航 CI 754</h4>
         <div class="fl"><div><b>14:25</b><small>樟宜 SIN</small></div><div class="ar">4h40m →</div><div><b>19:05</b><small>桃園 TPE</small></div></div></div>
-      <div class="card"><h4>住宿 · 三晚 · Nick 統一訂</h4>
+      <div class="card"><h4>住宿 · 三晚</h4>
         <p class="name">立方精品膠囊旅館＠駁船碼頭<br>Cube Social Boutique Capsule Hotel @ Boat Quay</p>
-        <small style="margin-top:4px">70–72 Boat Quay，2–3 樓。入住 15:00、退房 12:00，不收現金。走路到魚尾獅約 10 分鐘、克拉碼頭約 5 分鐘。</small>
+        <small style="margin-top:4px">70–72 Boat Quay，2–3 樓。入住 15:00、退房 12:00， 走路到魚尾獅約 10 分鐘、克拉碼頭約 5 分鐘。</small>
         <p style="margin-top:6px;font-size:14px"><a href="https://maps.app.goo.gl/unvVG1Ve2x6yJ7Ui9" target="_blank" rel="noopener">開地圖 ↗</a></p></div>
-      <p class="foot">機票各自訂，建議大家都訂這兩班，一起出發一起回來。</p>
+      <p class="foot">建議大家都訂這兩班，一起出發一起回來。</p>
     </div></main>
 
 <main class="view page" id="v-todo" hidden><div>
@@ -484,8 +484,8 @@ header{position:sticky;top:0;z-index:40}
         <li><label><input type="checkbox" id="c-ticket"><div><b>確認演唱會門票在手機裡</b><span><span class="who">Nick</span> · 出發前把票存好，截圖備份</span></div></label></li>
         <li><label><input type="checkbox" id="c-safari" checked><div><b>動物園票已購買完成：7 張套票</b><span><span class="who">已完成</span> · Rainforest Wild Asia＋Night Safari 套票已買好（7 人）；另外 1 人晚上才來會合，只去夜間動物園</span></div></label></li>
         <li><label><input type="checkbox" id="c-kek"><div><b>訂瓊榮記 1/10 中午 12:00，8 位</b><span><span class="who">待認領</span></span></div></label></li>
-        <li><label><input type="checkbox" id="c-sgac"><div><b>填新加坡電子入境卡 SG Arrival Card</b><span><span class="who">每個人</span> · 抵達前三天內上網填，免費 · <a href="https://eservices.ica.gov.sg/arrivalcard" target="_blank" rel="noopener">官方填寫頁 ↗</a></span></div></label></li>
-        <li><label><input type="checkbox" id="c-sim"><div><b>買網卡或 eSIM、下載 Grab</b><span><span class="who">每個人</span> · Grab 先綁好信用卡</span></div></label></li>
+        <li><label><input type="checkbox" id="c-sgac"><div><b>填新加坡電子入境卡 SG Arrival Card</b><span><span class="who">每個人</span> · 抵達前三天內上網填 · <a href="https://eservices.ica.gov.sg/arrivalcard" target="_blank" rel="noopener">官方填寫頁 ↗</a></span></div></label></li>
+        <li><label><input type="checkbox" id="c-sim"><div><b>買網卡或 eSIM、下載 Grab</b><span><span class="who">每個人</span> · Grab 先設定好</span></div></label></li>
         <li><label><input type="checkbox" id="c-pass"><div><b>檢查護照效期滿六個月</b><span><span class="who">每個人</span></span></div></label></li>
       </ul>
     </div></main>
@@ -494,8 +494,8 @@ header{position:sticky;top:0;z-index:40}
   <h2 class="pg">行前須知</h2>
       <ul class="notes">
         <li><b>天氣</b><span>一月是雨季，24–30°C，午後常下大雨。帶折疊傘、薄外套，室內冷氣很強。</span></li>
-        <li><b>交通</b><span>地鐵和公車直接刷信用卡或手機感應，不用買卡。8 個人搭 Grab 分兩台，常常比地鐵快。</span></li>
-        <li><b>付款</b><span>大部分地方能刷卡。小販中心多半收現金，每人帶 S$50–100 就夠，也可以由一個人代表換、大家再分。</span></li>
+        <li><b>交通</b><span>地鐵和公車用手機感應進站。8 個人搭 Grab 分兩台，常常比地鐵快。</span></li>
+         
         <li><b>插座</b><span>英式三孔，230V，要帶轉接頭。</span></li>
         <li><b>演唱會</b><span>包包不要超過 35×30×20 公分。自拍棒、腳架、相機、外食通常不能帶，以主辦單位公告為準。散場人很多，先約好集合點。</span></li>
         <li><b>小販中心</b><span>先用面紙佔位子再去點餐，吃完要自己把餐盤拿去回收，不收會被罰。</span></li>
@@ -513,7 +513,7 @@ header{position:sticky;top:0;z-index:40}
         <div class="card"><i>隨時</i><b>叻沙、炒粿條、福建蝦麵</b><span>任何小販中心看到就點。</span></div>
         <div class="card"><i>隨時</i><b>Kopi、Teh、美祿恐龍</b><span>很甜，可以說 siew dai 少糖。</span></div>
       </div>
-    <p class="foot">營業時間和票價是 2026 年 11 月查的，出發前再確認一次。</p>
+    <p class="foot">營業時間是 2026 年 11 月查的，出發前再確認一次。</p>
     </div></main>
 
 <main class="view page" id="v-vote" hidden><div>
@@ -526,15 +526,15 @@ header{position:sticky;top:0;z-index:40}
   <p class="lead">萬態野生動物世界（Mandai Wildlife Reserve）在新加坡北邊，從市區搭車約 40 分鐘。裡面有五個園區。這次定案去 Rainforest Wild Asia＋Night Safari 兩個園區，套票已買好 7 張；另外 1 人晚上才來會合，只去夜間動物園。</p>
 
   <ol class="parks">
-    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/night-safari.html" target="_blank" rel="noopener" aria-label="夜間動物園官網介紹，另開視窗"><span>夜間動物園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b><em>門票 TWD 1,316／人</em></div>
+    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/night-safari.html" target="_blank" rel="noopener" aria-label="夜間動物園官網介紹，另開視窗"><span>夜間動物園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b> </div>
       <span>全世界第一座夜間動物園，晚上 19:15 才開。先搭遊園車繞一圈，約 40 分鐘，沿路看獅子、大象、馬來貘；再下車走步道，近距離看豹、漁貓這些夜行動物。還有一場夜行動物表演。</span></li>
-    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/rainforest-wild-adventure.html" target="_blank" rel="noopener" aria-label="雨林探險園官網介紹，另開視窗"><span>雨林探險園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b><em>門票約 TWD 1,250／人</em></div>
-      <span>最新的園區，主打「邊玩邊看動物」。分西區（亞洲雨林）和東區（非洲與馬達加斯加，2026 年 5 月才開，看得到㺢㹢狓、侏儒河馬、狐猴）。設施有高台跳躍、攀岩、彈跳網、洞穴爬行、樹頂吊橋、峽谷鞦韆和滑索，部分要另外預約或加價。要穿包鞋。</span></li>
-    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/singapore-zoo.html" target="_blank" rel="noopener" aria-label="新加坡動物園官網介紹，另開視窗"><span>新加坡動物園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b><em>門票約 TWD 1,120／人</em></div>
+    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/rainforest-wild-adventure.html" target="_blank" rel="noopener" aria-label="雨林探險園官網介紹，另開視窗"><span>雨林探險園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b> </div>
+      <span>最新的園區，主打「邊玩邊看動物」。分西區（亞洲雨林）和東區（非洲與馬達加斯加，2026 年 5 月才開，看得到㺢㹢狓、侏儒河馬、狐猴）。設施有高台跳躍、攀岩、彈跳網、洞穴爬行、樹頂吊橋、峽谷鞦韆和滑索，部分要另外預約。要穿包鞋。</span></li>
+    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/singapore-zoo.html" target="_blank" rel="noopener" aria-label="新加坡動物園官網介紹，另開視窗"><span>新加坡動物園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b> </div>
       <span>白天的開放式動物園，用壕溝和水道取代籠子。招牌是在樹上自由活動的紅毛猩猩，還有可以走進去的雨林溫室，狐猴、蝴蝶就在身邊。有海獅表演，走累了可以搭遊園車。</span></li>
-    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/river-wonders.html" target="_blank" rel="noopener" aria-label="河川生態園官網介紹，另開視窗"><span>河川生態園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b><em>門票約 TWD 1,030／人</em></div>
+    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/river-wonders.html" target="_blank" rel="noopener" aria-label="河川生態園官網介紹，另開視窗"><span>河川生態園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b> </div>
       <span>以亞馬遜河、湄公河、長江等世界大河為主題的室內外水族館。有大貓熊館，還有一整面的大水槽看海牛在水裡游。可以加購搭船遊亞馬遜河的行程，沿岸看美洲豹和水豚。</span></li>
-    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/bird-paradise.html" target="_blank" rel="noopener" aria-label="飛禽公園官網介紹，另開視窗"><span>飛禽公園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b><em>門票約 TWD 1,120／人</em></div>
+    <li><div class="ph"><b><a class="ext" href="https://www.mandai.com/zh/bird-paradise.html" target="_blank" rel="noopener" aria-label="飛禽公園官網介紹，另開視窗"><span>飛禽公園</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></b> </div>
       <span>2023 年新開的鳥園，號稱亞洲最大。特色是好幾座可以走進去的大鳥籠，鳥在頭頂飛，可以拿杯子餵吸蜜鸚鵡。另外有企鵝館、紅鶴，以及猛禽和鸚鵡的飛行表演。</span></li>
   </ol>
   <p class="lead small">票券說明：Rainforest Wild Asia＋Night Safari 兩園區套票已購買完成（7 張）；另外 1 人晚上才來會合，只去夜間動物園。</p>
@@ -543,31 +543,31 @@ header{position:sticky;top:0;z-index:40}
 
   <section id="sec-vote">
   <h2 class="pg">1/10 動物園分組（已定案）</h2>
-  <p class="due" id="due"><b>動物園票已購買完成（7 張套票），不用再投票</b><span id="due-left" hidden></span></p>
-  <p class="lead">已定案：8 人分成兩組。早上 7 人去萬態動物園兩個園區（Rainforest Wild Asia 雨林探險＋Night Safari 夜間動物園套票，已買好 7 張）；另外 1 人晚上才來會合，只去夜間動物園。動物園票已購買完成，不用再投票或買票。</p>
+  <p class="due" id="due"><b>動物園票已購買完成（7 張套票），不用再投票</b><span id="due-left" hidden></span></p
+  <p class="lead">已定案：8 人分成兩組。早上 7 人去萬態動物園兩個園區（Rainforest Wild Asia 雨林探險＋Night Safari 夜間動物園套票，已買好 7 張）；另外 1 人晚上才來會合，只去夜間動物園。動物園票已購買完成，不用再投票。</p>
 
   <form id="vote-form" class="vote" hidden autocomplete="off">
     <h3 class="grp">選項 1　只去一個園區</h3>
-    <label class="opt"><input type="radio" name="v" id="v-a" value="a"><div><b>維持只去夜間動物園</b><em>每人 TWD 1,316</em>
+    <label class="opt"><input type="radio" name="v" id="v-a" value="a"><div><b>維持只去夜間動物園</b> 
       <p class="fx"><i>對行程的影響</i>行程不變。白天照舊去甘榜格南，晚上去夜間動物園。</p></div></label>
     <label class="opt"><input type="radio" name="v" id="v-b" value="b"><div><b>想去別的園區，改成白天去</b>
       <select id="sel-b" aria-label="想去哪個園區">
         <option value="" disabled selected>請選一個園區</option>
-        <option value="雨林探險園" data-p="約 TWD 1,250">雨林探險園（約 TWD 1,250）</option>
-        <option value="新加坡動物園" data-p="約 TWD 1,120">新加坡動物園（約 TWD 1,120）</option>
-        <option value="河川生態園" data-p="約 TWD 1,030">河川生態園（約 TWD 1,030）</option>
-        <option value="飛禽公園" data-p="約 TWD 1,120">飛禽公園（約 TWD 1,120）</option>
+        <option value="雨林探險園" >雨林探險園 </option>
+        <option value="新加坡動物園" >新加坡動物園 </option>
+        <option value="河川生態園" >河川生態園 </option>
+        <option value="飛禽公園" >飛禽公園 </option>
       </select>
       <p class="fx"><i>對行程的影響</i>1/10 白天改去園區，下午的甘榜格南（哈芝巷、蘇丹回教堂、咖啡甜點）要拿掉。不去夜間動物園，晚上空出來另外安排。</p></div></label>
 
     <h3 class="grp">選項 2　買套票去兩個園區</h3>
-    <label class="opt"><input type="radio" name="v" id="v-c" value="c"><div><b>夜間動物園＋白天再去一個</b><em>每人 TWD 2,059</em>
+    <label class="opt"><input type="radio" name="v" id="v-c" value="c"><div><b>夜間動物園＋白天再去一個</b> 
       <select id="sel-c" aria-label="白天想去哪個園區">
         <option value="" disabled selected>請選白天要去的園區</option>
-        <option value="雨林探險園">夜間動物園＋雨林探險園（TWD 2,059）</option>
-        <option value="新加坡動物園">夜間動物園＋新加坡動物園（TWD 2,059）</option>
-        <option value="河川生態園">夜間動物園＋河川生態園（TWD 2,059）</option>
-        <option value="飛禽公園">夜間動物園＋飛禽公園（TWD 2,059）</option>
+        <option value="雨林探險園">夜間動物園＋雨林探險園 </option>
+        <option value="新加坡動物園">夜間動物園＋新加坡動物園 </option>
+        <option value="河川生態園">夜間動物園＋河川生態園 </option>
+        <option value="飛禽公園">夜間動物園＋飛禽公園 </option>
       </select>
       <p class="fx"><i>對行程的影響</i>1/10 吃完午餐就過去，從下午到晚上幾乎都待在園區。要犧牲下午的甘榜格南（哈芝巷、蘇丹回教堂、咖啡甜點）。套票限同一天用完。</p></div></label>
 
@@ -613,17 +613,17 @@ var DAYS=[
 {id:1,date:'1/8（五）',title:'抵達＋濱海灣夜景',hi:'松發肉骨茶 · The Arcade 換錢 · 魚尾獅 · 老巴剎沙嗲 · 兩場燈光秀',note:'出機場搭計程車到飯店 check in 後，先去吃松發肉骨茶，再步行到 Raffles Place 的 The Arcade（11 Collyer Quay）換新幣小鈔，換完錢就在魚尾獅公園旁邊，順路傍晚看魚尾獅，不走回頭路，晚餐到老巴剎吃沙嗲，吃飽再去看 20:45 的超級樹和 22:00 的水舞秀。',items:[
  ['13:05','抵達樟宜機場','fly','','','入境、領行李後搭計程車（Grab）到旅館，約 25 分鐘，8 個人分兩台。搭地鐵到 Raffles Place 站約 50 分鐘。',[1.36271,103.98953],'Changi Airport Terminal 1'],
  ['15:00','旅館 Check-in','home','','','放行李、換短袖，check in 後先去吃松發肉骨茶，再去 The Arcade 換錢。','home',HOMEQ],
- ['15:20','松發肉骨茶','eat','免訂位','','胡椒味的新加坡式肉骨茶，湯可以一直續。check in 後先來吃，吃完再去 The Arcade 換錢。',[1.28902,103.84771],'Song Fa Bak Kut Teh 11 New Bridge Road'],['16:30','The Arcade 換錢','see','平日 09:00–18:00','ok','吃完松發肉骨茶後，步行到 Raffles Place 的 The Arcade（11 Collyer Quay）換新幣小鈔，小販中心用，換 S$2／S$5／S$10。The Arcade 平日約 09:00–18:00、週日關門，16:30 到還在關門前。換完錢就在魚尾獅公園旁邊，順路去魚尾獅，不走回頭路。',[1.2839,103.8515],'The Arcade 11 Collyer Quay Singapore'],
- ['17:00','魚尾獅公園','see','免費','ok','從 The Arcade 換完錢就在旁邊，順路走過來。傍晚最好拍，對面就是金沙酒店。拍完沿海灣慢慢走去老巴剎，約 12 分鐘。',[1.28569,103.85416],'Merlion Park Singapore'],
+ ['15:20','松發肉骨茶','eat','免訂位','','胡椒味的新加坡式肉骨茶，湯可以一直續。check in 後先來吃，吃完再去 The Arcade 換錢。',[1.28902,103.84771],'Song Fa Bak Kut Teh 11 New Bridge Road'],['16:30','The Arcade 換錢','see','平日 09:00–18:00','ok','吃完松發肉骨茶後，步行到 Raffles Place 的 The Arcade（11 Collyer Quay）換新幣小鈔，小販中心用。The Arcade 平日約 09:00–18:00、週日關門，16:30 到還在關門前。換完錢就在魚尾獅公園旁邊，順路去魚尾獅，不走回頭路。',[1.2839,103.8515],'The Arcade 11 Collyer Quay Singapore'],
+ ['17:00','魚尾獅公園','see','','ok','從 The Arcade 換完錢就在旁邊，順路走過來。傍晚最好拍，對面就是金沙酒店。拍完沿海灣慢慢走去老巴剎，約 12 分鐘。',[1.28569,103.85416],'Merlion Park Singapore'],
  ['18:30','晚餐：老巴剎沙嗲街','eat','免訂位','','百年鐵棚小販中心。旁邊的街道晚上 7 點左右封街擺桌，沙嗲攤開始烤，雞、羊、蝦都點，配啤酒。早一點到先佔 8 個人的位子，棚內的攤位可以先點。',[1.28062,103.85048],'Lau Pa Sat Satay Street'],
- ['20:15','濱海灣花園・超級樹','see','免費','ok','從老巴剎旁的 Downtown 站搭一站到 Bayfront 站，再走約 10 分鐘；或搭 Grab 約 10 分鐘，分兩台。20:45 燈光秀，約 15 分鐘，躺在樹下看。雲霧林、花穹兩個冷室要另外買票。',[1.282,103.86394],'Supertree Grove Gardens by the Bay'],
- ['21:10','逛金沙購物中心','see','免費','ok','超級樹燈光秀看完，大家一起走空橋回金沙，約 10 分鐘。逛購物中心、看一下賭場。想進賭場要帶護照正本，入場規定以現場為準。',[1.28402,103.85887],'The Shoppes at Marina Bay Sands'],
- ['22:00','金沙水舞秀「幻彩生輝」','see','免費','ok','在金沙面海的活動廣場 Event Plaza，免費，一場 15 分鐘。週五有 20:00、21:00、22:00 三場，我們看 22:00 這場。',null,'Spectra Marina Bay Sands Event Plaza'],
+ ['20:15','濱海灣花園・超級樹','see','','ok','從老巴剎旁的 Downtown 站搭一站到 Bayfront 站，再走約 10 分鐘；或搭 Grab 約 10 分鐘，分兩台。20:45 燈光秀，約 15 分鐘，躺在樹下看。雲霧林、花穹兩個冷室不在這次行程。',[1.282,103.86394],'Supertree Grove Gardens by the Bay'],
+ ['21:10','逛金沙購物中心','see','','ok','超級樹燈光秀看完，大家一起走空橋回金沙，約 10 分鐘。逛購物中心、看一下賭場。想進賭場要帶護照正本，入場規定以現場為準。',[1.28402,103.85887],'The Shoppes at Marina Bay Sands'],
+ ['22:00','金沙水舞秀「幻彩生輝」','see','','ok','在金沙面海的活動廣場 Event Plaza， 一場 15 分鐘。週五有 20:00、21:00、22:00 三場，我們看 22:00 這場。',null,'Spectra Marina Bay Sands Event Plaza'],
  ['22:20','回旅館','home','','','從 Bayfront 站搭地鐵，或搭 Grab 約 10 分鐘，分兩台。','home',HOMEQ]
 ]},
 {id:2,date:'1/9（六）',title:'演唱會日',hi:'亞坤 · 牛車水 · 19:30 周杰倫 · 芽籠宵夜',note:'白天只在旅館走路圈活動，下午回去休息，把體力留給晚上。',items:[
  ['09:30','亞坤咖椰吐司','eat','免訂位','','遠東廣場創始店。點套餐：咖椰吐司、半熟蛋、Kopi。走路約 10 分鐘。',[1.28372,103.8479],'Ya Kun Kaya Toast Far East Square 18 China Street'],
- ['10:30','佛牙寺・牛車水','see','免費','ok','佛牙寺、寶塔街、彩色店屋，邊走邊拍。',[1.28151,103.84419],'Buddha Tooth Relic Temple Singapore'],
+ ['10:30','佛牙寺・牛車水','see','','ok','佛牙寺、寶塔街、彩色店屋，邊走邊拍。',[1.28151,103.84419],'Buddha Tooth Relic Temple Singapore'],
  ['12:00','麥士威熟食中心','eat','免訂位','','小販中心，各自挑想吃的。最有名的是天天海南雞飯，排隊的人分一組去排。',[1.28035,103.84474],'Maxwell Food Centre'],
  ['13:30','回旅館休息，或去中峇魯喝咖啡','home','二選一','','吃飽分兩路。想休息的回旅館睡午覺；想坐咖啡廳的搭 Grab 約 10 分鐘到中峇魯，老組屋社區裡很多咖啡店，例如 Tiong Bahru Bakery。16:00 前回到旅館，洗澡、換上演唱會的衣服。','home','',[['中峇魯 Tiong Bahru Bakery 的 Google Maps','Tiong Bahru Bakery Eng Hoon Street'],['旅館的 Google Maps',HOMEQ]]],
  ['17:00','出發去國家體育場','go','','','搭地鐵到環線 Stadium 站，約 30 分鐘。包包越小越好。',null,''],
@@ -634,9 +634,9 @@ var DAYS=[
 ]},
 {id:3,date:'1/10（日）',title:'萬態動物園分組＋夜間動物園',hi:'Rainforest Wild Asia（7 人）· 瓊榮記煮炒 · 哈芝巷 · 印度煎餅 · 夜間動物園',note:'8 人分成兩組：早上 7 人去萬態動物園 Rainforest Wild Asia 雨林探險，晚上再去 Night Safari 夜間動物園（兩園區套票已買好 7 張）；另外 1 人晚上才來會合，只去夜間動物園。中午照原行程集合吃煮炒。',items:[
  ['09:00','Rainforest Wild Asia 雨林探險（7 人）','see','套票已買好','ok','早上 7 人先去萬態動物園的 Rainforest Wild Asia 雨林探險，用已買好的 Rainforest Wild Asia＋Night Safari 夜間動物園套票（共 7 張）。另外 1 人不參加早上行程，晚上才到夜間動物園會合。',[1.4043,103.7895],'Rainforest Wild Asia Singapore'],['11:30','旅館大廳集合','home','','','搭 Grab 約 15 分鐘到午餐地點。','home',HOMEQ],
- ['12:00','瓊榮記海鮮 KEK','eat','待訂位','todo','組屋樓下的在地煮炒店。合菜一起點：螃蟹、月光河粉、咖啡排骨。螃蟹是時價，點一兩隻大家分。',[1.28607,103.80342],'Keng Eng Kee Seafood 124 Bukit Merah Lane 1'],
- ['14:30','哈芝巷','see','免費','ok','滿牆塗鴉的小巷、小店和選物店，隨意逛。',[1.30123,103.85873],'Haji Lane Singapore'],
- ['15:00','蘇丹回教堂','see','免費','ok','金色圓頂，甘榜格南的地標。',[1.30198,103.85929],'Sultan Mosque Singapore'],
+ ['12:00','瓊榮記海鮮 KEK','eat','待訂位','todo','組屋樓下的在地煮炒店。合菜一起點：螃蟹、月光河粉、咖啡排骨。螃蟹點一兩隻大家一起吃。',[1.28607,103.80342],'Keng Eng Kee Seafood 124 Bukit Merah Lane 1'],
+ ['14:30','哈芝巷','see','','ok','滿牆塗鴉的小巷、小店和選物店，隨意逛。',[1.30123,103.85873],'Haji Lane Singapore'],
+ ['15:00','蘇丹回教堂','see','','ok','金色圓頂，甘榜格南的地標。',[1.30198,103.85929],'Sultan Mosque Singapore'],
  ['15:30','咖啡店或甜點','rest','','','哈芝巷一帶很多選擇：Nirvana 甜品店、Momolato 義式冰淇淋。想吃鹹的去回教堂對面的 Zam Zam 吃印度煎餅。',null,''],
  ['17:45','晚餐：Springleaf Prata Place','eat','免訂位','','去動物園路上的印度煎餅名店，米其林指南有收錄。煎餅現做，沾咖哩吃，也有印度炒麵和拉茶。17:15 從甘榜格南搭 Grab 出發，約 25 分鐘。',[1.39706,103.8188],'Springleaf Prata Place 1 Thong Soon Avenue'],
  ['18:50','搭車去夜間動物園','go','','','從餐廳搭 Grab 約 10 分鐘，另外 1 人晚上到夜間動物園會合。',null,''],
@@ -645,12 +645,12 @@ var DAYS=[
 ]},
 {id:4,date:'1/11（一）',title:'星耀樟宜＋回家',hi:'星耀樟宜 · 14:25 起飛',note:'最後一天不排景點，提早到機場逛星耀樟宜。',items:[
  ['09:00','退房，出發去機場','home','','','搭 Grab 約 25 分鐘。','home',HOMEQ],
- ['10:00','星耀樟宜 Jewel：早午餐','see','免費','ok','全世界最高的室內瀑布「雨漩渦」，10:00 開始放水。到了先吃早午餐，再逛街買伴手禮。',[1.36022,103.98967],'Jewel Changi Airport Rain Vortex'],
+ ['10:00','星耀樟宜 Jewel：早午餐','see','','ok','全世界最高的室內瀑布「雨漩渦」，10:00 開始放水。到了先吃早午餐，再逛街買伴手禮。',[1.36022,103.98967],'Jewel Changi Airport Rain Vortex'],
  ['12:15','報到、託運、出境','go','','','從 Jewel 走到航廈約 10 分鐘。',null,''],
  ['14:25','起飛回台灣','fly','','','19:05 抵達桃園。',[1.3585,103.9905],'Changi Airport Terminal 1']
 ]}];
 var POIS=[
-['濱海灣金沙觀景台','地標',[1.2837,103.86072],'Marina Bay Sands SkyPark Observation Deck','57 樓的觀景台，要買票。'],
+['濱海灣金沙觀景台','地標',[1.2837,103.86072],'Marina Bay Sands SkyPark Observation Deck','57 樓的觀景台 。'],
 ['摩天觀景輪','景點',[1.28941,103.86313],'Singapore Flyer','亞洲最大的摩天輪之一。'],
 ['藝術科學博物館','展覽',[1.28614,103.85923],'ArtScience Museum','蓮花造型，有 teamLab 展。'],
 ['螺旋橋','拍照',[1.28752,103.86062],'Helix Bridge','DNA 造型的步行橋，晚上有燈。'],
@@ -672,7 +672,7 @@ var POIS=[
 ['新加坡動物園','樂園',[1.40371,103.79404],'Singapore Zoo','白天的動物園，在夜間動物園隔壁。'],
 ['河川生態園','樂園',[1.40202,103.7916],'River Wonders Singapore','看大貓熊的地方，白天開放。'],
 ['東海岸小販中心','小販',[1.30695,103.93494],'East Coast Lagoon Food Village','海邊的小販中心，在往機場的路上。'],
-['珍寶海鮮','餐廳',[1.28931,103.84409],'JUMBO Seafood Riverside Point','辣椒螃蟹名店，價位高，要訂位。'],
+['珍寶海鮮','餐廳',[1.28931,103.84409],'JUMBO Seafood Riverside Point','辣椒螃蟹名店， 要訂位。'],
 ['BK Eating House','小販',[1.28788,103.84874],'BK Eating House 21 South Bridge Road','旅館旁 24 小時的咖啡店，肉脞麵。'],
 ['味香園甜品','甜點',[1.28329,103.8433],'Mei Heong Yuen Dessert Temple Street','老字號糖水店，芒果雪花冰。'],
 ['中峇魯 Tiong Bahru Bakery','咖啡',[1.28445,103.83365],'Tiong Bahru Bakery Eng Hoon Street','中峇魯的人氣麵包咖啡店，可頌有名。'],
@@ -866,7 +866,7 @@ function renderDay(d){
       var best=null,bd=1e9;
       stops.forEach(function(st){var m=dist(st.p,o.p[2]);if(m<bd){bd=m;best=st;}});
       var far=bd<950?Math.round(bd/50)*50+' 公尺':(bd/1000).toFixed(1)+' 公里';
-      h+='<li><button type="button" data-p="'+o.i+'"><b>'+esc(o.p[0])+' <span class="tag" style="display:inline-block">'+esc(o.p[1])+'</span></b><span>'+esc(o.p[4])+'</span><em>離'+esc(best.n)+'直線約 '+far+'</em></button><a class="gm" href="'+gm(o.p[3])+'" target="_blank" rel="noopener">Google Maps ↗</a></li>';
+      h+='<li><button type="button" ><b>'+esc(o.p[0])+' <span class="tag" style="display:inline-block">'+esc(o.p[1])+'</span></b><span>'+esc(o.p[4])+'</span><em>離'+esc(best.n)+'直線約 '+far+'</em></button><a class="gm" href="'+gm(o.p[3])+'" target="_blank" rel="noopener">Google Maps ↗</a></li>';
     });
     h+='</ul>';
   });
@@ -885,7 +885,7 @@ function renderAll(){
   var h='<div class="days" style="margin-top:4px">';
   DAYS.forEach(function(d){h+='<button type="button" data-d="'+d.id+'" style="--c:var(--d'+d.id+')"><small>Day '+d.id+' · '+d.date+'</small><b>'+esc(d.title)+'</b><span>'+esc(d.hi)+'</span></button>';});
   h+='</div><h3 class="sec">這次沒排到的地方</h3><ul class="off">';
-  POIS.forEach(function(p,i){h+='<li><button type="button" data-p="'+i+'"><b>'+esc(p[0])+' <span class="tag" style="display:inline-block">'+esc(p[1])+'</span></b><span>'+esc(p[4])+'</span></button><a class="gm" href="'+gm(p[3])+'" target="_blank" rel="noopener">Google Maps ↗</a></li>';});
+  POIS.forEach(function(p,i){h+='<li><button type="button" ><b>'+esc(p[0])+' <span class="tag" style="display:inline-block">'+esc(p[1])+'</span></b><span>'+esc(p[4])+'</span></button><a class="gm" href="'+gm(p[3])+'" target="_blank" rel="noopener">Google Maps ↗</a></li>';});
   h+='</ul><div class="key"><span><i class="k1"></i>這次會去</span><span><i class="k4"></i>旅館</span><span><i class="k2"></i>沒排到</span><span><i class="k3"></i>地鐵站</span></div>';
   sc.innerHTML=h;
   var b=sc.querySelectorAll('.days button');for(var i=0;i<b.length;i++)b[i].addEventListener('click',function(){setDay(+this.dataset.d);});
@@ -998,9 +998,9 @@ for(var k=0;k<boxes.length;k++)(function(b){
   function text(){
     var v=pick();if(!v||((v==='b'||v==='c')&&!park(v)))return '';
     var pb=selB.options[selB.selectedIndex].getAttribute('data-p');
-    var t={a:'選項 1｜維持只去夜間動物園（TWD 1,316）',
+    var t={a:'選項 1｜維持只去夜間動物園 ',
            b:'選項 1｜不去夜間動物園，改成白天去「'+selB.value+'」（'+pb+'）',
-           c:'選項 2｜套票：夜間動物園＋'+selC.value+'（TWD 2,059）',
+           c:'選項 2｜套票：夜間動物園＋'+selC.value+' ',
            d:'選項 3｜都不去，改排市區行程'}[v];
     var n=nameEl.value.trim();
     return '【Day 3 萬態投票】'+(n?n+'：':'')+t;
@@ -1086,5 +1086,5 @@ window.addEventListener('resize',function(){measure();kick();});
 [60,400,1200,2500].forEach(function(t){setTimeout(kick,t);});
 })();
 </script>
-</body>
+<script> (function(){ function mark(){   try{     var btns=[].slice.call(document.querySelectorAll('.dtabs button'));     var idx=btns.findIndex(function(b){return b.classList.contains('on')});     var rows=[].slice.call(document.querySelectorAll('.rows li'));     rows.forEach(function(li){li.classList.remove('now','next')});     if(idx<0||typeof DAYS==='undefined'||!DAYS[idx])return;     var now=new Date(),md=(now.getMonth()+1)+'/'+now.getDate();     if(DAYS[idx].date!==md)return;     var mins=now.getHours()*60+now.getMinutes(),cur=-1;     rows.forEach(function(li,i){var t=li.querySelector('.t');if(!t)return;var m=t.textContent.match(/(\d{1,2}):(\d{2})/);if(m&&( +m[1]*60+ +m[2])<=mins)cur=i;});     if(cur>=0)rows[cur].classList.add('now');     if(cur+1<rows.length)rows[cur+1].classList.add('next');   }catch(e){} } var r=document.querySelector('.rows'),d=document.querySelector('.dtabs'); if(r)new MutationObserver(mark).observe(r,{childList:true}); if(d)new MutationObserver(mark).observe(d,{childList:true,subtree:true,attributes:true,attributeFilter:['class']}); mark();setInterval(mark,60000); })(); </script> </body>
 </html>
